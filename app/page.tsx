@@ -44,7 +44,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <main className="mt-20 min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10">
 
         <div className="relative overflow-hidden bg-white rounded-2xl border border-[#D5DEE7] p-6 sm:p-10 shadow-sm text-center">
@@ -76,7 +76,7 @@ export default function AboutPage() {
         <section
           id="our-story"
           aria-labelledby="story-heading"
-          className="bg-white rounded-xl border border-[#D5DEE7] p-6 sm:p-8 shadow-sm"
+          className="caret-transparent bg-white rounded-xl border border-[#D5DEE7] p-6 sm:p-8 shadow-sm"
         >
           <div className="border-b border-[#D5DEE7] pb-3 mb-5">
             <div className="flex items-center gap-2 mb-1">
@@ -160,7 +160,7 @@ export default function AboutPage() {
           <section
             id="our-mission"
             aria-labelledby="mission-heading"
-            className="bg-white rounded-xl border border-[#D5DEE7] p-5 shadow-sm border-t-4 border-t-[#007F80]"
+            className="caret-transparent bg-white rounded-xl border border-[#D5DEE7] p-5 shadow-sm border-t-4 border-t-[#007F80]"
           >
             <div className="mb-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#007F80]">
@@ -186,7 +186,7 @@ export default function AboutPage() {
           <section
             id="our-vision"
             aria-labelledby="vision-heading"
-            className="bg-white rounded-xl border border-[#D5DEE7] p-5 shadow-sm border-t-4 border-t-[#1B4195]"
+            className="caret-transparent bg-white rounded-xl border border-[#D5DEE7] p-5 shadow-sm border-t-4 border-t-[#1B4195]"
           >
             <div className="mb-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4195]">
@@ -212,7 +212,7 @@ export default function AboutPage() {
         <section
           id="our-values"
           aria-labelledby="values-heading"
-          className="bg-white rounded-xl border border-[#D5DEE7] p-6 sm:p-8 shadow-sm space-y-6"
+          className="caret-transparent bg-white rounded-xl border border-[#D5DEE7] p-6 sm:p-8 shadow-sm space-y-6"
         >
           <div className="text-center max-w-md mx-auto space-y-1">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#007F80]">
