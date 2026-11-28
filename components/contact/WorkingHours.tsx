@@ -1,6 +1,6 @@
 export default function WorkingHours() {
   return (
-    <section className="rounded-xl border border-[#D5DEE7] bg-white p-6">
+    <section className="caret-transparent rounded-xl border border-[#D5DEE7] bg-white p-6">
       <h2 className="text-2xl font-bold text-[#0F1126]">Working Hours</h2>
 
       <div className="mt-6 text-[#181E33]">

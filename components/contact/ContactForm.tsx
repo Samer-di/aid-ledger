@@ -1,14 +1,14 @@
 export default function ContactForm() {
   const inputClass =
-    "w-full rounded-lg border border-[#D5DEE7] bg-white p-3 text-[#181E33] placeholder:text-[#94A3B8] focus:border-[#1B4195] focus:outline-none";
+    "w-full rounded-lg border border-[#D5DEE7] bg-white p-3 text-[#181E33] placeholder:text-[#94A3B8] focus:border-[#1B4195] focus:outline-none caret-auto";
 
   const labelClass = "font-medium text-[#0F1126]";
 
   return (
-    <section className="rounded-xl border border-[#D5DEE7] bg-white p-6">
+    <section className="caret-transparent rounded-xl border border-[#D5DEE7] bg-white p-6">
       <h2 className="text-2xl font-bold text-[#0F1126]">Contact Form</h2>
 
-      <form className="mt-6 flex flex-col gap-5">
+      <form name="contactForm" className="mt-6 flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className={labelClass}>
             Name
