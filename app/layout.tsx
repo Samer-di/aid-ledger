@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css"; // NEW
+import Navbar from "@/components/Navbar"; // NEW
 
 config.autoAddCss = false;
 const geistSans = Geist({
@@ -26,7 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-[#171717] font-[Arial,Helvetica,sans-serif] dark:bg-[#0a0a0a] dark:text-[#ededed]">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
