@@ -4,7 +4,6 @@ export default function AidLedgerPage() {
   return (
     <main className="mt-20 min-h-screen caret-transparent bg-[#F3F7FA] px-4 py-9 text-[#0F1126] min-[601px]:px-6 min-[601px]:py-15">
       <div className="mx-auto max-w-275">
-        {/* Hero Section */}
         <section className="mb-9 caret-transparent min-[601px]:mb-15">
           <p className="mb-4 font-bold tracking-[2px] text-[#007F80]">
             AIDLEDGER
@@ -20,7 +19,6 @@ export default function AidLedgerPage() {
           </p>
         </section>
 
-        {/* What is AidLedger? */}
         <section className="mb-6 caret-transparent rounded-2xl border border-[#D5DEE7] bg-white px-5 py-6 shadow-[0_8px_24px_rgba(15,17,38,0.06)] min-[601px]:p-8">
           <h2 className="mb-3.5 text-[26px] font-bold">What is AidLedger?</h2>
 
@@ -30,7 +28,6 @@ export default function AidLedgerPage() {
           </p>
         </section>
 
-        {/* How does it work? */}
         <section className="mb-6 caret-transparent rounded-2xl border border-[#D5DEE7] bg-white px-5 py-6 shadow-[0_8px_24px_rgba(15,17,38,0.06)] min-[601px]:p-8">
           <h2 className="mb-3.5 text-[26px] font-bold">How does it work?</h2>
 
@@ -40,7 +37,6 @@ export default function AidLedgerPage() {
           </p>
         </section>
 
-        {/* Staff Login */}
         <section className="mt-10 caret-transparent rounded-2xl border border-[#D5DEE7] bg-white px-4.5 py-7 text-center min-[601px]:px-6 min-[601px]:py-9">
           <h2 className="mb-3.5 text-[28px] font-bold">Staff Portal</h2>
 
