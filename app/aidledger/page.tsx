@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function AidLedgerPage() {
   return (
-    <main className="mt-20 min-h-screen caret-transparent bg-[#F3F7FA] px-4 py-9 text-[#0F1126] min-[601px]:px-6 min-[601px]:py-15">
+    <main className="min-h-screen caret-transparent bg-[#F3F7FA] px-4 py-9 text-[#0F1126] min-[601px]:px-6 min-[601px]:py-15">
       <div className="mx-auto max-w-275">
         <section className="mb-9 caret-transparent min-[601px]:mb-15">
           <p className="mb-4 font-bold tracking-[2px] text-[#007F80]">

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function StaffLoginPage() {
   return (
-    <main className="mt-20 flex min-h-screen items-center justify-center caret-transparent bg-[#F3F7FA] px-5 py-10">
+    <main className="flex min-h-screen items-center justify-center caret-transparent bg-[#F3F7FA] px-5 py-10">
       <section className="w-full max-w-110 caret-transparent rounded-[18px] border border-[#D5DEE7] bg-white px-5 py-7 text-[#0F1126] shadow-[0_12px_35px_rgba(15,17,38,0.08)] min-[601px]:p-9">
         <Link
           href="/aidledger"

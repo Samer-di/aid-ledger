@@ -43,7 +43,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="mt-20 min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10">
         <div className="relative overflow-hidden bg-white rounded-2xl border border-[#D5DEE7] p-6 sm:p-10 shadow-sm text-center">
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-[#1B4195] via-[#007F80] to-[#1B4195]" />
