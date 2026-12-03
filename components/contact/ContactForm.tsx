@@ -1,6 +1,6 @@
 export default function ContactForm() {
   const inputClass =
-    "w-full rounded-lg border border-[#D5DEE7] bg-white p-3 text-[#181E33] placeholder:text-[#94A3B8] focus:border-[#1B4195] focus:outline-none caret-auto";
+    "w-full rounded-lg border border-[#D5DEE7] bg-white p-3 text-[#181E33] placeholder:text-[#94A3B8] focus:border-[#1B4195] focus:outline-none caret-black";
 
   const labelClass = "font-medium text-[#0F1126]";
 

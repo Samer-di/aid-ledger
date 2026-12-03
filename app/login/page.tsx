@@ -37,7 +37,7 @@ export default function StaffLoginPage() {
             type="email"
             placeholder="Enter your email"
             autoComplete="username"
-            className="mt-2 mb-5.5 block w-full caret-auto rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
+            className="mt-2 mb-5.5 block w-full caret-black rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
           />
 
           <label
@@ -53,7 +53,7 @@ export default function StaffLoginPage() {
             type="password"
             placeholder="Enter your password"
             autoComplete="current-password"
-            className="mt-2 mb-5.5 block w-full caret-auto rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
+            className="mt-2 mb-5.5 block w-full caret-black rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
           />
 
           <button
