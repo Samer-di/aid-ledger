@@ -38,12 +38,18 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close both menus when the page changes
-  useEffect(() => {
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
     setDropdownOpen(false);
-  }, [pathname]);
+  }
+  // Close both menus when the page changes
+  // useEffect(() => {
+  //   setMobileOpen(false);
+  //   setDropdownOpen(false);
+  // }, [pathname]);
 
   // Close the dropdown when clicking outside it
   useEffect(() => {
