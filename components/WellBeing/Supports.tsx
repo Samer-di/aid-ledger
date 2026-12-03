@@ -22,9 +22,11 @@ const Supports = () => {
               icon={faChildren}
               className="text-6xl text-[#1B4195]"
             />
-            <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
+            <h2 className="text-3xl text-[#0F1126] font-bold pt-3 text-center">
+              Children & Youth
+            </h2>
             <p className="p-3.75 text-center text-black">
-              Support their mental wellbeing, healthy development, and overall
+              Support their mental well-being, healthy development, and overall
               quality of life.
             </p>
           </div>
@@ -35,7 +37,9 @@ const Supports = () => {
               icon={faChildDress}
               className="text-6xl text-[#1B4195]"
             />
-            <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Women</h2>
+            <h2 className="text-3xl text-[#0F1126] font-bold pt-3">
+              Women & Girls
+            </h2>
             <p className="p-3.75 text-center text-black">
               Promote their physical and mental well-being, reproductive health,
               and access to safe and supportive spaces.
@@ -48,7 +52,9 @@ const Supports = () => {
               icon={faWheelchair}
               className="text-6xl text-[#1B4195]"
             />
-            <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
+            <h2 className="text-3xl text-[#0F1126] font-bold pt-3 text-center">
+              People with Disabilities
+            </h2>
             <p className="p-3.75 text-center text-black">
               Support their well-being, inclusion, and equal access to needed
               services.
@@ -61,7 +67,9 @@ const Supports = () => {
               icon={faPeopleRoof}
               className="text-6xl text-[#1B4195]"
             />
-            <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
+            <h2 className="text-3xl text-[#0F1126] font-bold pt-3 text-center">
+              Vulnerable Families
+            </h2>
             <p className="p-3.75 text-center text-black">
               Provide holistic support to strengthen well-being, family
               stability, and quality of life.
