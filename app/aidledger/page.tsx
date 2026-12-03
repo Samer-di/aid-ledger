@@ -46,7 +46,7 @@ export default function AidLedgerPage() {
 
           <Link
             href="/login"
-            className="inline-block cursor-pointer rounded-[10px] bg-[#1B4195] px-3.5 font-bold text-white no-underline transition-colors hover:bg-[#153577]"
+            className="inline-block text-nowrap w-1/2 p-3 text-sm md:text-xl cursor-pointer rounded-[10px] bg-[#1B4195] px-3.5 font-bold text-white no-underline transition-colors hover:bg-[#153577]"
           >
             Staff Login
           </Link>
