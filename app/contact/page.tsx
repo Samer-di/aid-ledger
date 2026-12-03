@@ -3,7 +3,7 @@ import ContactForm from "../../components/contact/ContactForm";
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen mt-20 caret-transparent bg-[#F3F7FA] px-6 py-12">
+    <main className="min-h-screen caret-transparent bg-[#F3F7FA] px-6 py-12">
       <h1 className="text-center text-4xl font-bold text-[#0F1126]">
         Contact Us
       </h1>

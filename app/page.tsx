@@ -7,9 +7,10 @@ import {
   faScaleBalanced,
   faCheck,
 } from "@fortawesome/free-solid-svg-icons";
+import Image from "next/image";
 
 export const metadata = {
-  title: "About Us | AidLedger - Akkarouna",
+  title: "Akkarouna",
   description:
     "Learn about Akkarouna's story, mission, vision, and core values.",
 };
@@ -43,11 +44,20 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="mt-20 min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10">
-
+    <main className="min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="w-full h-50 md:h-95 lg:h-132.5  flex items-center justify-center">
+        <Image
+          src={"/aboutHead.png"}
+          alt="Best moment for akkarouna activities"
+          width={350}
+          height={70}
+          unoptimized
+          className="md:w-3/4 md:h-full rounded-4xl shadow-2xl"
+        />
+      </div>
+      <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 caret-transparent mt-10">
         <div className="relative overflow-hidden bg-white rounded-2xl border border-[#D5DEE7] p-6 sm:p-10 shadow-sm text-center">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#1B4195] via-[#007F80] to-[#1B4195]" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-[#1B4195] via-[#007F80] to-[#1B4195]" />
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF1F7] border border-[#D5DEE7] mb-3">
             <span className="w-2 h-2 rounded-full bg-[#007F80]" />
@@ -80,10 +90,7 @@ export default function AboutPage() {
           <div className="border-b border-[#D5DEE7] pb-3 mb-5">
             <div className="flex items-center gap-2 mb-1">
               <span className="p-1 rounded bg-[#ECF1F7] text-[#007F80]">
-                <FontAwesomeIcon
-                  icon={faBookOpen}
-                  className="w-3.5 h-3.5"
-                />
+                <FontAwesomeIcon icon={faBookOpen} className="w-3.5 h-3.5" />
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-[#007F80]">
                 Background & History
@@ -104,17 +111,16 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-3 text-sm text-[#181E33] leading-relaxed">
               <p>
                 Founded to address urgent social and economic vulnerabilities,{" "}
-                <strong className="text-[#0F1126]">Akkarouna</strong> began as
-                a grassroots initiative supporting underserved families with
-                food kits and emergency relief.
+                <strong className="text-[#0F1126]">Akkarouna</strong> began as a
+                grassroots initiative supporting underserved families with food
+                kits and emergency relief.
               </p>
 
               <p>
-                As community needs expanded, manual paper lists and
-                spreadsheets created distribution delays and double
-                registrations. Our work evolved into a modern relief operation
-                powered by real-time tracking through AidLedger to ensure
-                fairness and transparency.
+                As community needs expanded, manual paper lists and spreadsheets
+                created distribution delays and double registrations. Our work
+                evolved into a modern relief operation powered by real-time
+                tracking through AidLedger to ensure fairness and transparency.
               </p>
             </div>
 
@@ -126,10 +132,7 @@ export default function AboutPage() {
               <ul className="space-y-2 text-xs text-[#181E33]">
                 <li className="flex items-start gap-2">
                   <span className="p-0.5 rounded-full bg-[#007F80] text-white shrink-0 mt-0.5">
-                    <FontAwesomeIcon
-                      icon={faCheck}
-                      className="w-2.5 h-2.5"
-                    />
+                    <FontAwesomeIcon icon={faCheck} className="w-2.5 h-2.5" />
                   </span>
                   <span>
                     <strong>Grassroots Roots:</strong> Led directly by field
@@ -139,10 +142,7 @@ export default function AboutPage() {
 
                 <li className="flex items-start gap-2">
                   <span className="p-0.5 rounded-full bg-[#007F80] text-white shrink-0 mt-0.5">
-                    <FontAwesomeIcon
-                      icon={faCheck}
-                      className="w-2.5 h-2.5"
-                    />
+                    <FontAwesomeIcon icon={faCheck} className="w-2.5 h-2.5" />
                   </span>
                   <span>
                     <strong>Community Reach:</strong> Providing nutritional and
@@ -152,10 +152,7 @@ export default function AboutPage() {
 
                 <li className="flex items-start gap-2">
                   <span className="p-0.5 rounded-full bg-[#1B4195] text-white shrink-0 mt-0.5">
-                    <FontAwesomeIcon
-                      icon={faCheck}
-                      className="w-2.5 h-2.5"
-                    />
+                    <FontAwesomeIcon icon={faCheck} className="w-2.5 h-2.5" />
                   </span>
                   <span>
                     <strong>Verified Aid:</strong> Eliminating double pickups
@@ -250,10 +247,7 @@ export default function AboutPage() {
                 className="bg-[#F3F7FA] border border-[#D5DEE7] rounded-lg p-4 space-y-2 hover:border-[#1B4195] transition-colors"
               >
                 <div className="w-8 h-8 rounded-md bg-white border border-[#D5DEE7] text-[#1B4195] flex items-center justify-center text-sm">
-                  <FontAwesomeIcon
-                    icon={val.icon}
-                    className="w-4 h-4"
-                  />
+                  <FontAwesomeIcon icon={val.icon} className="w-4 h-4" />
                 </div>
 
                 <h3 className="font-bold text-[#0F1126] text-sm">

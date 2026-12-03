@@ -25,7 +25,7 @@ const Supports = () => {
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3 text-wrap text-center">
               Youth & Job Seekers
             </h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Support young people and job seekers in developing professional
               skills and accessing employment opportunities.
             </p>
@@ -38,7 +38,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Women</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Promote women&apos;s economic empowerment, financial independence,
               and participation in the workforce.
             </p>
@@ -53,7 +53,7 @@ const Supports = () => {
             <h2 className="text-3xl text-[#0F1126] font-bold pt-3 text-center">
               Small Business Owners
             </h2>
-            <p className="p-1 text-center">
+            <p className="p-1 text-center text-black">
               Support small business owners in developing sustainable businesses
               and income-generating opportunities.
             </p>
@@ -68,7 +68,7 @@ const Supports = () => {
             <h2 className="text-3xl text-[#0F1126] font-bold  text-center text-wrap">
               Vulnerable Households
             </h2>
-            <p className="p-2 text-center">
+            <p className="p-2 text-center text-black">
               Help economically disadvantaged households strengthen their
               financial stability and build sustainable sources of income.
             </p>

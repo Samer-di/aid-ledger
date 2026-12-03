@@ -25,7 +25,7 @@ const Supports = () => {
             <h2 className="text-2xl text-[#0F1126] font-bold pt-3 text-wrap text-center">
               Displaced Families
             </h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Support families forced to leave their homes by helping them
               access essential supplies and meet their immediate needs.
             </p>
@@ -40,7 +40,7 @@ const Supports = () => {
             <h2 className="text-2xl text-[#0F1126] font-bold pt-3 text-center">
               Crisis-Affected Communities
             </h2>
-            <p className="p-2 text-center">
+            <p className="p-2 text-center text-black">
               Provide humanitarian assistance to communities affected by
               emergencies and challenging living conditions.
             </p>
@@ -55,7 +55,7 @@ const Supports = () => {
             <h2 className="text-3xl text-[#0F1126] font-bold pt-3 text-center">
               Vulnerable Households
             </h2>
-            <p className="p-1 text-center">
+            <p className="p-1 text-center text-black">
               Help households facing severe hardship meet their basic needs
               through essential relief assistance.
             </p>
@@ -70,7 +70,7 @@ const Supports = () => {
             <h2 className="text-3xl text-[#0F1126] font-bold  text-center text-wrap">
               Children & Elderly People
             </h2>
-            <p className="p-2 text-center">
+            <p className="p-2 text-center text-black">
               Prioritize the urgent needs of children and elderly individuals
               who are particularly vulnerable during emergencies.
             </p>

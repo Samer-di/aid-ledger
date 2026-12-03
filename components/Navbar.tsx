@@ -22,11 +22,9 @@ const programs = [
   { label: "Emergency Response", href: "/emergency", icon: faTruckMedical },
 ];
 
-// Shared style for every link and the dropdown button
 const baseLink =
   "relative flex w-full md:w-auto items-center justify-between md:justify-start gap-2 rounded-md px-3 py-3 md:py-2 text-[15px] font-semibold tracking-wide transition-colors duration-200 hover:bg-[#ECF1F7] hover:text-[#1B4195] outline-none focus-visible:ring-2 focus-visible:ring-[#1B4195]/40";
 
-// Blue text + underline bar for the page you are on
 const activeLink =
   "text-[#1B4195] md:after:absolute md:after:-bottom-[17px] md:after:left-3 md:after:right-3 md:after:h-[3px] md:after:rounded-full md:after:bg-[#1B4195]";
 
@@ -38,14 +36,14 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close both menus when the page changes
-  useEffect(() => {
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
     setDropdownOpen(false);
-  }, [pathname]);
+  }
 
-  // Close the dropdown when clicking outside it
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (
@@ -59,7 +57,6 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close menus with the Escape key
   useEffect(() => {
     function handleEscape(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -74,7 +71,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#D5DEE7] bg-white caret-transparent">
       <nav>
-        <div className="relative mx-auto flex h-[70px] max-w-[1200px] items-center justify-between px-5">
+        <div className="relative mx-auto flex h-17.5 max-w-300 items-center justify-between px-5">
           {/* Logo */}
           <Link
             href="/"
@@ -90,7 +87,6 @@ export default function Navbar() {
             Akkarouna
           </Link>
 
-          {/* Hamburger button (mobile only) */}
           <button
             className="cursor-pointer p-2 text-2xl text-[#0F1126] md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -103,9 +99,8 @@ export default function Navbar() {
             />
           </button>
 
-          {/* Links */}
           <ul
-            className={`${mobileOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[70px] flex-col border-b border-[#D5DEE7] bg-white px-5 pb-4 pt-2
+            className={`${mobileOpen ? "flex" : "hidden"} absolute left-0 right-0 top-17.5 flex-col border-b border-[#D5DEE7] bg-white px-5 pb-4 pt-2
           md:static md:flex md:flex-row md:items-center md:gap-2 md:border-0 md:p-0`}
           >
             <li>
@@ -128,7 +123,7 @@ export default function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <ul className="pl-3 md:absolute md:left-0 md:top-full md:mt-1 md:min-w-[230px] md:rounded-lg md:border md:border-[#D5DEE7] md:bg-white md:p-1.5 md:shadow-lg">
+                <ul className="pl-3 md:absolute md:left-0 md:top-full md:mt-1 md:min-w-57.5 md:rounded-lg md:border md:border-[#D5DEE7] md:bg-white md:p-1.5 md:shadow-lg">
                   {programs.map((p) => (
                     <li key={p.href}>
                       <Link

@@ -25,7 +25,7 @@ const Supports = () => {
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3 text-wrap">
               Students
             </h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Support their educational journey, strengthen their academic
               abilities, and encourage continuous learning.
             </p>
@@ -38,7 +38,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Youth</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Provide learning opportunities that help young people develop
               essential knowledge and personal skills.
             </p>
@@ -51,7 +51,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Women</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Promote equal access to education, knowledge, and awareness of
               their rights.
             </p>
@@ -66,7 +66,7 @@ const Supports = () => {
             <h2 className="text-2xl text-[#0F1126] font-bold  text-center">
               Underserved Communities
             </h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Expand access to educational opportunities and learning resources
               for individuals facing social and economic barriers.
             </p>
