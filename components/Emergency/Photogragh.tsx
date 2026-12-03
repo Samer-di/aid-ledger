@@ -6,7 +6,7 @@ const Photograph = () => {
   return (
     <div className="w-full grid grid-rows-[100px_auto]">
       <div className="w-full flex items-center justify-center">
-        <h2 className="text-2xl font-bold">
+        <h2 className="text-2xl font-bold text-black">
           <FontAwesomeIcon icon={faImage} className="text-3xl text-[#1B4195]" />
           &nbsp;Program Moments
         </h2>

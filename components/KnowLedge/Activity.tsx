@@ -26,10 +26,10 @@ const Activity = () => {
               icon={faChalkboardUser}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap text-black">
               Educational Support
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Help learners overcome academic difficulties, improve their
               understanding, and continue their education.
             </p>
@@ -41,10 +41,10 @@ const Activity = () => {
               icon={faBook}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Literacy & Numeracy
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Develop essential reading, writing, and mathematical skills to
               build a strong foundation for learning.
             </p>
@@ -56,10 +56,10 @@ const Activity = () => {
               icon={faSchool}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Inclusive Learning Opportunities
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Help individuals facing educational barriers access meaningful
               learning opportunities.
             </p>
@@ -71,10 +71,10 @@ const Activity = () => {
               icon={faLightbulb}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Life Skills Development
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Develop communication, critical thinking, problem-solving, and
               decision-making skills.
             </p>
@@ -86,10 +86,10 @@ const Activity = () => {
               icon={faScaleBalanced}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Rights & Citizenship Awareness
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Promote awareness of individual rights, civic responsibilities,
               and active community participation.
             </p>

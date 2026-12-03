@@ -45,7 +45,7 @@ export default function AboutPage() {
 
   return (
     <main className="min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full h-50 md:h-[380px] lg:h-[530px]  flex items-center justify-center">
+      <div className="w-full h-50 md:h-95 lg:h-132.5  flex items-center justify-center">
         <Image
           src={"/aboutHead.png"}
           alt="Best moment for akkarouna activities"

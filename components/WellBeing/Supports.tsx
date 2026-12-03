@@ -23,7 +23,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Support their mental wellbeing, healthy development, and overall
               quality of life.
             </p>
@@ -36,7 +36,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Women</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Promote their physical and mental well-being, reproductive health,
               and access to safe and supportive spaces.
             </p>
@@ -49,7 +49,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Support their well-being, inclusion, and equal access to needed
               services.
             </p>
@@ -62,7 +62,7 @@ const Supports = () => {
               className="text-6xl text-[#1B4195]"
             />
             <h2 className="text-4xl text-[#0F1126] font-bold pt-3">Children</h2>
-            <p className="p-3.75 text-center">
+            <p className="p-3.75 text-center text-black">
               Provide holistic support to strengthen well-being, family
               stability, and quality of life.
             </p>

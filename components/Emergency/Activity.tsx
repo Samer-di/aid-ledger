@@ -26,10 +26,10 @@ const Activity = () => {
               icon={faBoxOpen}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Food Parcel Distribution
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide essential food supplies to vulnerable families facing food
               insecurity and emergency situations.
             </p>
@@ -41,10 +41,10 @@ const Activity = () => {
               icon={faShirt}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Non-Food Items Distribution
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide essential household items, clothing, blankets, and other
               basic supplies to individuals and families in need.
             </p>
@@ -56,10 +56,10 @@ const Activity = () => {
               icon={faSoap}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Hygiene & Dignity Kits
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Support personal hygiene and preserve human dignity by providing
               essential hygiene and personal care supplies.
             </p>
@@ -71,10 +71,10 @@ const Activity = () => {
               icon={faUtensils}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-2xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-2xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Community Meal Distribution
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide meals to vulnerable individuals and families facing
               difficult living conditions.
             </p>
@@ -86,10 +86,10 @@ const Activity = () => {
               icon={faTruckFast}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Emergency Preparedness & Response
             </h2>
-            <p className="pt-1 text-justify lg:text-xl">
+            <p className="pt-1 text-justify lg:text-xl text-black">
               Prepare for emergencies and coordinate humanitarian relief efforts
               to address urgent community needs.
             </p>

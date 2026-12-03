@@ -26,10 +26,10 @@ const Activity = () => {
               icon={faScrewdriverWrench}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap text-black">
               Vocational Training
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide practical and technical training that helps individuals
               develop professional skills aligned with labor market needs.
             </p>
@@ -41,10 +41,10 @@ const Activity = () => {
               icon={faHandshake}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Employment Support
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Help individuals improve their employability and access suitable
               job opportunities.
             </p>
@@ -56,10 +56,10 @@ const Activity = () => {
               icon={faLightbulb}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap text-center text-black">
               Business Development
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Support aspiring entrepreneurs and small businesses in developing
               business ideas and building sustainable income-generating
               projects.
@@ -72,10 +72,10 @@ const Activity = () => {
               icon={faWallet}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Financial Literacy
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Develop essential financial management, budgeting, and saving
               skills to strengthen economic independence.
             </p>
@@ -87,10 +87,10 @@ const Activity = () => {
               icon={faSeedling}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Sustainable Livelihoods
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Support income-generating activities, local production, and
               agricultural initiatives that contribute to long-term economic
               resilience.

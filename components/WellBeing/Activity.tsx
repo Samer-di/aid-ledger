@@ -26,10 +26,10 @@ const Activity = () => {
               icon={faHandHoldingHeart}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-nowrap text-black">
               Psychosocial Support
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide individual and group support to manage stress, strengthen
               resilience, and improve mental and emotional well-being.
             </p>
@@ -41,10 +41,10 @@ const Activity = () => {
               icon={faHeartPulse}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Physical Health & Wellness
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Promote healthy habits and support access to essential health
               services.
             </p>
@@ -56,10 +56,10 @@ const Activity = () => {
               icon={faStethoscope}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Maternal & Reproductive Health
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Support women&apos;s and girls&apos; reproductive health and
               promote the well-being of mothers and children.
             </p>
@@ -71,10 +71,10 @@ const Activity = () => {
               icon={faLock}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-black">
               Protection & Safe Spaces
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Provide safe, supportive environments and contribute to the
               prevention of and response to violence.
             </p>
@@ -86,10 +86,10 @@ const Activity = () => {
               icon={faUserGroup}
               className="text-7xl text-[#1B4195]"
             />
-            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center">
+            <h2 className="text-xl lg:text-2xl font-bold pt-5 text-wrap text-center text-black">
               Positive Parenting & Family Support
             </h2>
-            <p className="pt-5 text-justify lg:text-xl">
+            <p className="pt-5 text-justify lg:text-xl text-black">
               Strengthen healthy family relationships and support parents in
               creating a safe and nurturing environment for their children.
             </p>
