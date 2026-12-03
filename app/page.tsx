@@ -9,7 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 export const metadata = {
-  title: "About Us | AidLedger - Akkarouna",
+  title: "Akkarouna",
   description:
     "Learn about Akkarouna's story, mission, vision, and core values.",
 };
