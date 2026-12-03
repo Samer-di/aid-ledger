@@ -7,6 +7,7 @@ import {
   faScaleBalanced,
   faCheck,
 } from "@fortawesome/free-solid-svg-icons";
+import Image from "next/image";
 
 export const metadata = {
   title: "Akkarouna",
@@ -44,7 +45,17 @@ export default function AboutPage() {
 
   return (
     <main className="min-h-screen bg-[#F3F7FA] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 caret-transparent">
+      <div className="w-full h-50 md:h-[380px] lg:h-[530px]  flex items-center justify-center">
+        <Image
+          src={"/aboutHead.png"}
+          alt="Best moment for akkarouna activities"
+          width={350}
+          height={70}
+          unoptimized
+          className="md:w-3/4 md:h-full rounded-4xl shadow-2xl"
+        />
+      </div>
+      <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 caret-transparent mt-10">
         <div className="relative overflow-hidden bg-white rounded-2xl border border-[#D5DEE7] p-6 sm:p-10 shadow-sm text-center">
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-[#1B4195] via-[#007F80] to-[#1B4195]" />
 
