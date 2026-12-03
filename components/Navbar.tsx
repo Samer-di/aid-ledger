@@ -74,7 +74,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#D5DEE7] bg-white caret-transparent">
       <nav>
-        <div className="relative mx-auto flex h-[70px] max-w-[1200px] items-center justify-between px-5">
+        <div className="relative mx-auto flex h-17.5 max-w-300 items-center justify-between px-5">
           {/* Logo */}
           <Link
             href="/"
@@ -105,7 +105,7 @@ export default function Navbar() {
 
           {/* Links */}
           <ul
-            className={`${mobileOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[70px] flex-col border-b border-[#D5DEE7] bg-white px-5 pb-4 pt-2
+            className={`${mobileOpen ? "flex" : "hidden"} absolute left-0 right-0 top-17.5 flex-col border-b border-[#D5DEE7] bg-white px-5 pb-4 pt-2
           md:static md:flex md:flex-row md:items-center md:gap-2 md:border-0 md:p-0`}
           >
             <li>
@@ -128,7 +128,7 @@ export default function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <ul className="pl-3 md:absolute md:left-0 md:top-full md:mt-1 md:min-w-[230px] md:rounded-lg md:border md:border-[#D5DEE7] md:bg-white md:p-1.5 md:shadow-lg">
+                <ul className="pl-3 md:absolute md:left-0 md:top-full md:mt-1 md:min-w-57.5 md:rounded-lg md:border md:border-[#D5DEE7] md:bg-white md:p-1.5 md:shadow-lg">
                   {programs.map((p) => (
                     <li key={p.href}>
                       <Link
