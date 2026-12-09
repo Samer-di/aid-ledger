@@ -1,5 +1,18 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Database
+
+The application uses PostgreSQL on the existing Neon project's `development`
+branch with Drizzle ORM and the Node-Postgres (`pg`) driver. Set `DATABASE_URL`
+to the pooled connection string and `DIRECT_URL` to the direct connection string
+in `.env.local`. This file is excluded from Git; do not commit database
+credentials.
+
+The Drizzle Kit configuration uses `DIRECT_URL`. No tables or migrations are
+included. Start the app and request `http://localhost:3000/api/db-check` to run
+a Node.js `SELECT 1` connectivity check. The endpoint returns only the connection
+status and does not expose credentials.
+
 ## Getting Started
 
 First, run the development server:
