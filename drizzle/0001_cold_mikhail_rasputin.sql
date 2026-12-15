@@ -1,0 +1,1 @@
+ALTER TABLE "auth_account" ADD CONSTRAINT "auth_account_provider_check" CHECK ("auth_account"."provider_id" = 'credential');
