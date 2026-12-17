@@ -117,6 +117,56 @@ export const campaign = pgTable("campaign", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull(),
+});
+
+// 4. Enrollment
+export const enrollment = pgTable(
+  "enrollment",
+  {
+    id: uuid("id").primaryKey(),
+
+    beneficiaryId: uuid("beneficiary_id")
+      .notNull()
+      .references(() => beneficiary.id),
+
+    campaignId: uuid("campaign_id")
+      .notNull()
+      .references(() => campaign.id),
+
+    eligibility: eligibilityEnum("eligibility")
+      .default("PENDING")
+      .notNull(),
+
+    decidedBy: uuid("decided_by")
+      .references(() => staffUser.id),
+
+    decidedAt: timestamp("decided_at", {
+      withTimezone: true,
+    }),
+
+    createdAt: timestamp("created_at", {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+
+    updatedAt: timestamp("updated_at", {
+      withTimezone: true,
+    }).notNull(),
+  },
+  (table) => [
+    unique("enrollment_beneficiary_campaign_unique").on(
+      table.beneficiaryId,
+      table.campaignId
+    ),
+  ]
+);
+
+// 5. Receipt
+export const receipt = pgTable("receipt", {
+  id: uuid("id").primaryKey(),
+
   updatedAt: timestamp("updated_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -167,6 +217,90 @@ export const auditEvent = pgTable("audit_event", {
     .notNull(),
 });
 
+// 7. Auth Session
+export const authSession = pgTable("auth_session", {
+  id: text("id").primaryKey(),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => staffUser.id),
+
+  token: text("token").notNull().unique(),
+
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+  }).notNull(),
+
+  ipAddress: text("ip_address"),
+
+  userAgent: text("user_agent"),
+
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  }).notNull(),
+
+  updatedAt: timestamp("updated_at", {
+    withTimezone: true,
+  }).notNull(),
+});
+
+// 8. Auth Account
+export const authAccount = pgTable(
+  "auth_account",
+  {
+    id: text("id").primaryKey(),
+
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => staffUser.id),
+
+    providerId: text("provider_id").notNull(),
+
+    accountId: text("account_id").notNull(),
+
+    password: text("password"),
+
+    createdAt: timestamp("created_at", {
+      withTimezone: true,
+    }).notNull(),
+
+    updatedAt: timestamp("updated_at", {
+      withTimezone: true,
+    }).notNull(),
+  },
+  (table) => [
+    unique("auth_account_provider_account_unique").on(
+      table.providerId,
+      table.accountId
+    ),
+
+    check(
+      "auth_account_provider_check",
+      sql`${table.providerId} = 'credential'`
+    ),
+  ]
+);
+
+// 9. Auth Verification
+export const authVerification = pgTable("auth_verification", {
+  id: text("id").primaryKey(),
+
+  identifier: text("identifier").notNull(),
+
+  value: text("value").notNull(),
+
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+  }).notNull(),
+
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  }).notNull(),
+
+  updatedAt: timestamp("updated_at", {
+    withTimezone: true,
+  }).notNull(),
+});
 // Relations
 export const staffUserRelations = relations(staffUser, ({ many }) => ({
   accounts: many(authAccount),
