@@ -22,6 +22,13 @@
       "when": 1797325496708,
       "tag": "0002_protect_eligibility",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797536816083,
+      "tag": "0003_api_constraints_indexes",
+      "breakpoints": true
     }
   ]
 }

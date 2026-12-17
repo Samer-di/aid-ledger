@@ -1,108 +1,133 @@
-
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
-import type { BetterAuthOptions } from "better-auth";
+import { eq } from "drizzle-orm";
 import { db } from "./db";
 import {
-  staffUser,
-  authSession,
   authAccount,
+  authSession,
   authVerification,
+  rateLimit,
+  staffUser,
 } from "./db/schema";
 
-const authSchema = {
-  user: staffUser,
-  session: authSession,
-  account: authAccount,
-  verification: authVerification,
-};
+/*
+ * Staff authentication (TDD §6, PRD R1).
+ *
+ * - Email/password only; public sign-up is disabled. Staff accounts are
+ *   provisioned by the restricted operator command (`npm run staff:create`).
+ * - Opaque database sessions, fixed 8-hour lifetime, no cookie cache, so every
+ *   protected request re-reads the session and the staff member's active flag.
+ * - Rate-limit counters live in PostgreSQL so limits hold across instances.
+ *
+ * The adapter schema keys are Better Auth's default model names, and the
+ * Drizzle tables use Better Auth's default field names as their TypeScript
+ * keys; the SQL table/column names are defined in `lib/db/schema.ts`.
+ */
 
-const baseDrizzleAdapter = drizzleAdapter(db, {
-  provider: "pg",
-  schema: authSchema,
-});
-
-const databaseAdapter = (options: BetterAuthOptions) => {
-  const adapter = baseDrizzleAdapter(options);
-
-  return {
-    ...adapter,
-    create: async (data: Parameters<typeof adapter.create>[0]) => {
-if (data.model === "staff_user") {
-        const { image, ...userData } = data.data;
-        return adapter.create({
-          ...data,
-          data: userData,
-        });
-      }
-
-      return adapter.create(data);
-    },
-  };
-};
+const appOrigin = process.env.APP_ORIGIN ?? process.env.BETTER_AUTH_URL;
 
 export const auth = betterAuth({
-  database: databaseAdapter,
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  trustedOrigins: appOrigin ? [appOrigin] : [],
+
+  // Account changes go through the restricted operator command only
+  // (TDD §4.1 staff_user, §6.1).
+  disabledPaths: [
+    "/sign-up/email",
+    "/update-user",
+    "/change-email",
+    "/delete-user",
+    "/request-password-reset",
+    "/reset-password",
+    "/send-verification-email",
+    "/verify-email",
+  ],
+
+  database: drizzleAdapter(db, {
+    provider: "pg",
+    schema: {
+      user: staffUser,
+      session: authSession,
+      account: authAccount,
+      verification: authVerification,
+      rateLimit,
+    },
+  }),
 
   advanced: {
     database: {
-      generateId: "uuid",
+      // UUIDs fit both the uuid (staff_user) and text (auth_*) id columns.
+      generateId: () => crypto.randomUUID(),
+    },
+    defaultCookieAttributes: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
     },
   },
 
   user: {
-    modelName: "staff_user",
-    fields: {
-      emailVerified: "email_verified",
-      createdAt: "created_at",
-      updatedAt: "updated_at",
-    },
     additionalFields: {
       role: {
         type: "string",
         required: true,
-        defaultValue: "VOLUNTEER",
+        input: false,
+      },
+      active: {
+        type: "boolean",
+        required: false,
+        defaultValue: true,
         input: false,
       },
     },
   },
 
   session: {
-    modelName: "auth_session",
-    fields: {
-      userId: "user_id",
-      expiresAt: "expires_at",
-      ipAddress: "ip_address",
-      userAgent: "user_agent",
-      createdAt: "created_at",
-      updatedAt: "updated_at",
-    },
-    expiresIn: 60 * 60 * 24 * 7,
-    updateAge: 60 * 60 * 24,
-    freshAge: 60 * 5,
-  },
-
-  account: {
-    modelName: "auth_account",
-    fields: {
-      userId: "user_id",
-      accountId: "account_id",
-      providerId: "provider_id",
-      createdAt: "created_at",
-      updatedAt: "updated_at",
-    },
-  },
-
-  verification: {
-    modelName: "auth_verification",
-    fields: {
-      createdAt: "created_at",
-      updatedAt: "updated_at",
-      expiresAt: "expires_at",
-    },
+    expiresIn: 60 * 60 * 8,
+    disableSessionRefresh: true,
+    cookieCache: { enabled: false },
   },
 
   emailAndPassword: {
     enabled: true,
+    disableSignUp: true,
+    autoSignIn: false,
+    minPasswordLength: 10,
+    revokeSessionsOnPasswordReset: true,
+  },
+
+  rateLimit: {
+    enabled: process.env.NODE_ENV === "production",
+    storage: "database",
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 15 * 60, max: 5 },
+    },
+  },
+
+  databaseHooks: {
+    session: {
+      create: {
+        // Deactivated staff cannot start a session.
+        before: async (session) => {
+          const [user] = await db
+            .select({ active: staffUser.active })
+            .from(staffUser)
+            .where(eq(staffUser.id, session.userId))
+            .limit(1);
+
+          if (!user?.active) {
+            throw new APIError("FORBIDDEN", {
+              message: "This staff account is deactivated.",
+            });
+          }
+        },
+      },
+    },
   },
 });
+
+export type AuthSession = typeof auth.$Infer.Session;
