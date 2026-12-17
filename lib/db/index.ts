@@ -1,5 +1,7 @@
+
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import * as schema from "./schema";
 
 declare global {
   var __aidLedgerPgPool: Pool | undefined;
@@ -18,4 +20,4 @@ if (process.env.NODE_ENV !== "production") {
   globalThis.__aidLedgerPgPool = pool;
 }
 
-export const db = drizzle(pool);
+export const db = drizzle(pool, { schema });
