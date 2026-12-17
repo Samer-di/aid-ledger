@@ -1,8 +1,40 @@
+
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { authClient } from "@/lib/auth-client";
 
 export default function StaffLoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const result = await authClient.signIn.email({
+        email,
+        password,
+      });
+
+      if (result.error) {
+        setError(result.error.message || "Login failed.");
+        return;
+      }
+
+      window.location.href = "/aidledger";
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center caret-transparent bg-[#F3F7FA] px-5 py-10">
       <section className="w-full max-w-110 caret-transparent rounded-[18px] border border-[#D5DEE7] bg-white px-5 py-7 text-[#0F1126] shadow-[0_12px_35px_rgba(15,17,38,0.08)] min-[601px]:p-9">
@@ -22,10 +54,9 @@ export default function StaffLoginPage() {
         </p>
 
         <form
-          method="post"
           name="staffLogin"
           className="mt-7.5"
-          onSubmit={(event) => event.preventDefault()}
+          onSubmit={handleLogin}
         >
           <label htmlFor="email" className="block font-semibold text-[#0F1126]">
             Email Address
@@ -35,6 +66,9 @@ export default function StaffLoginPage() {
             id="email"
             name="email"
             type="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
             placeholder="Enter your email"
             autoComplete="username"
             className="mt-2 mb-5.5 block w-full caret-black rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
@@ -51,16 +85,26 @@ export default function StaffLoginPage() {
             id="password"
             name="password"
             type="password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
             placeholder="Enter your password"
             autoComplete="current-password"
             className="mt-2 mb-5.5 block w-full caret-black rounded-lg border border-[#D5DEE7] bg-white p-3.5 text-[#181E33] focus:outline-2 focus:outline-offset-1 focus:outline-[#1B4195]"
           />
 
+          {error && (
+            <p role="alert" className="mb-4 text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-lg border-0 bg-[#1B4195] p-3.5 font-bold text-white transition-colors hover:bg-[#153577]"
+            disabled={loading}
+            className="w-full cursor-pointer rounded-lg border-0 bg-[#1B4195] p-3.5 font-bold text-white transition-colors hover:bg-[#153577] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 

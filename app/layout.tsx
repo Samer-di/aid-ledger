@@ -3,8 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css"; // NEW
 import Navbar from "@/components/Navbar"; // NEW
+import type { ReactNode } from "react";
 
 config.autoAddCss = false;
 const geistSans = Geist({
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Akkarouna is a Lebanese non-profit association dedicated to education, well-being, economic empowerment, and humanitarian emergency response.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
