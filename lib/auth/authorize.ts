@@ -28,7 +28,7 @@ export async function requirePermission(
 
   // Check whether the role has the requested permission
   if (
-    (role !== "admin" && role !== "volunteer") ||
+    (role !== "ADMIN" && role !== "VOLUNTEER") ||
     !hasPermission(role, permission)
   ) {
     return {

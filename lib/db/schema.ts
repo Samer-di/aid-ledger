@@ -1,217 +1,231 @@
 
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   pgTable,
+  pgEnum,
+  uuid,
   text,
+  varchar,
   timestamp,
   boolean,
-  index,
-  uniqueIndex,
+  jsonb,
+  unique,
+  check,
 } from "drizzle-orm/pg-core";
 
-// ==========================================
-// BETTER AUTH TABLES
-// ==========================================
+// NI-17 enums
+export const roleEnum = pgEnum("role", ["ADMIN", "VOLUNTEER"]);
 
-export const user = pgTable("user", {
-  id: text("id").primaryKey(),
-  name: text("name").notNull(),
-  role: text("role").default("volunteer").notNull(),
-  email: text("email").notNull().unique(),
+export const eligibilityEnum = pgEnum("eligibility", [
+  "PENDING",
+  "ELIGIBLE",
+  "INELIGIBLE",
+]);
+
+// Authentication tables
+export const staffUser = pgTable("staff_user", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  email: varchar("email", { length: 254 }).notNull().unique(),
   emailVerified: boolean("email_verified").default(false).notNull(),
-  image: text("image"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
+  role: roleEnum("role").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
-    .$onUpdate(() => new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
     .notNull(),
 });
 
-export const session = pgTable(
-  "session",
+export const authAccount = pgTable(
+  "auth_account",
   {
     id: text("id").primaryKey(),
-    expiresAt: timestamp("expires_at").notNull(),
-    token: text("token").notNull().unique(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .$onUpdate(() => new Date())
-      .notNull(),
-    ipAddress: text("ip_address"),
-    userAgent: text("user_agent"),
-    userId: text("user_id")
+    userId: uuid("user_id")
       .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-  },
-  (table) => [index("session_userId_idx").on(table.userId)],
-);
-
-export const account = pgTable(
-  "account",
-  {
-    id: text("id").primaryKey(),
-    accountId: text("account_id").notNull(),
+      .references(() => staffUser.id),
     providerId: text("provider_id").notNull(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-    accessToken: text("access_token"),
-    refreshToken: text("refresh_token"),
-    idToken: text("id_token"),
-    accessTokenExpiresAt: timestamp("access_token_expires_at"),
-    refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
-    scope: text("scope"),
+    accountId: text("account_id").notNull(),
     password: text("password"),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .$onUpdate(() => new Date())
-      .notNull(),
-  },
-  (table) => [index("account_userId_idx").on(table.userId)],
-);
-
-export const verification = pgTable(
-  "verification",
-  {
-    id: text("id").primaryKey(),
-    identifier: text("identifier").notNull(),
-    value: text("value").notNull(),
-    expiresAt: timestamp("expires_at").notNull(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
+    createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
-      .$onUpdate(() => new Date())
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
       .notNull(),
   },
   (table) => [
-    index("verification_identifier_idx").on(table.identifier),
-  ],
-);
-
-// ==========================================
-// BETTER AUTH RELATIONS
-// ==========================================
-
-export const userRelations = relations(user, ({ many }) => ({
-  sessions: many(session),
-  accounts: many(account),
-}));
-
-export const sessionRelations = relations(session, ({ one }) => ({
-  user: one(user, {
-    fields: [session.userId],
-    references: [user.id],
-  }),
-}));
-
-export const accountRelations = relations(account, ({ one }) => ({
-  user: one(user, {
-    fields: [account.userId],
-    references: [user.id],
-  }),
-}));
-
-
-// ==========================================
-// AIDLEDGER BUSINESS TABLES
-// ==========================================
-
-export const beneficiary = pgTable(
-  "beneficiary",
-  {
-    id: text("id").primaryKey(),
-    beneficiaryCode: text("beneficiary_code").notNull(),
-    name: text("name").notNull(),
-    createdBy: text("created_by")
-      .notNull()
-      .references(() => user.id),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at").defaultNow().notNull(),
-  },
-  (table) => [
-    uniqueIndex("beneficiary_code_unique").on(table.beneficiaryCode),
-    index("beneficiary_name_idx").on(table.name),
-  ],
-);
-
-export const campaign = pgTable(
-  "campaign",
-  {
-    id: text("id").primaryKey(),
-    name: text("name").notNull(),
-    scheduledAt: timestamp("scheduled_at").notNull(),
-    createdBy: text("created_by")
-      .notNull()
-      .references(() => user.id),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at").defaultNow().notNull(),
-  },
-  (table) => [
-    index("campaign_name_idx").on(table.name),
-    index("campaign_scheduled_at_idx").on(table.scheduledAt),
-  ],
-);
-
-export const campaignRegistration = pgTable(
-  "campaign_registration",
-  {
-    id: text("id").primaryKey(),
-    campaignId: text("campaign_id")
-      .notNull()
-      .references(() => campaign.id, { onDelete: "cascade" }),
-    beneficiaryId: text("beneficiary_id")
-      .notNull()
-      .references(() => beneficiary.id, { onDelete: "cascade" }),
-    eligibilityStatus: text("eligibility_status")
-      .default("pending")
-      .notNull(),
-    enrolledBy: text("enrolled_by")
-      .notNull()
-      .references(() => user.id),
-    enrolledAt: timestamp("enrolled_at").defaultNow().notNull(),
-  },
-  (table) => [
-    uniqueIndex("campaign_beneficiary_unique").on(
-      table.campaignId,
-      table.beneficiaryId,
+    unique("auth_account_provider_account_unique").on(
+      table.providerId,
+      table.accountId,
     ),
-    index("registration_campaign_idx").on(table.campaignId),
-    index("registration_beneficiary_idx").on(table.beneficiaryId),
+    check(
+      "auth_account_provider_id_check",
+      sql`${table.providerId} = 'credential'`,
+    ),
   ],
 );
 
-export const qrCode = pgTable(
-  "qr_code",
-  {
-    id: text("id").primaryKey(),
-    beneficiaryId: text("beneficiary_id")
-      .notNull()
-      .references(() => beneficiary.id, { onDelete: "cascade" }),
-    code: text("code").notNull(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-  },
-  (table) => [
-    uniqueIndex("qr_code_code_unique").on(table.code),
-    uniqueIndex("qr_beneficiary_unique").on(table.beneficiaryId),
-  ],
-);
+export const authSession = pgTable("auth_session", {
+  id: text("id").primaryKey(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => staffUser.id),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
 
-export const receipt = pgTable(
-  "receipt",
-  {
-    id: text("id").primaryKey(),
-    registrationId: text("registration_id")
-      .notNull()
-      .references(() => campaignRegistration.id, { onDelete: "cascade" }),
-    volunteerId: text("volunteer_id")
-      .notNull()
-      .references(() => user.id),
-    status: text("status").default("served").notNull(),
-    confirmedAt: timestamp("confirmed_at").defaultNow().notNull(),
-  },
-  (table) => [
-    uniqueIndex("receipt_registration_unique").on(table.registrationId),
-    index("receipt_volunteer_idx").on(table.volunteerId),
-  ],
-);
+export const authVerification = pgTable("auth_verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
 
+// Business tables
+export const beneficiary = pgTable("beneficiary", {
+  id: uuid("id").primaryKey(),
+  fullName: varchar("full_name", { length: 120 }).notNull(),
+  reference: varchar("reference", { length: 40 }).notNull().unique(),
+  qrToken: varchar("qr_token", { length: 43 }).notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const campaign = pgTable("campaign", {
+  id: uuid("id").primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const enrollment = pgTable("enrollment", {
+  id: uuid("id").primaryKey(),
+  beneficiaryId: uuid("beneficiary_id")
+    .notNull()
+    .references(() => beneficiary.id),
+  campaignId: uuid("campaign_id")
+    .notNull()
+    .references(() => campaign.id),
+  eligibility: eligibilityEnum("eligibility").default("PENDING").notNull(),
+  decidedBy: uuid("decided_by").references(() => staffUser.id),
+  decidedAt: timestamp("decided_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const receipt = pgTable("receipt", {
+  id: uuid("id").primaryKey(),
+  enrollmentId: uuid("enrollment_id")
+    .notNull()
+    .unique()
+    .references(() => enrollment.id),
+  recordedBy: uuid("recorded_by")
+    .notNull()
+    .references(() => staffUser.id),
+  recordedAt: timestamp("recorded_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const auditEvent = pgTable("audit_event", {
+  id: uuid("id").primaryKey(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => staffUser.id),
+  action: varchar("action", { length: 40 }).notNull(),
+  changes: jsonb("changes"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+// Relations
+export const staffUserRelations = relations(staffUser, ({ many }) => ({
+  accounts: many(authAccount),
+  sessions: many(authSession),
+  auditEvents: many(auditEvent),
+}));
+
+export const authAccountRelations = relations(authAccount, ({ one }) => ({
+  user: one(staffUser, {
+    fields: [authAccount.userId],
+    references: [staffUser.id],
+  }),
+}));
+
+export const authSessionRelations = relations(authSession, ({ one }) => ({
+  user: one(staffUser, {
+    fields: [authSession.userId],
+    references: [staffUser.id],
+  }),
+}));
+
+export const beneficiaryRelations = relations(beneficiary, ({ many }) => ({
+  enrollments: many(enrollment),
+}));
+
+export const campaignRelations = relations(campaign, ({ many }) => ({
+  enrollments: many(enrollment),
+}));
+
+export const enrollmentRelations = relations(enrollment, ({ one }) => ({
+  beneficiary: one(beneficiary, {
+    fields: [enrollment.beneficiaryId],
+    references: [beneficiary.id],
+  }),
+  campaign: one(campaign, {
+    fields: [enrollment.campaignId],
+    references: [campaign.id],
+  }),
+  decider: one(staffUser, {
+    fields: [enrollment.decidedBy],
+    references: [staffUser.id],
+  }),
+  receipt: one(receipt),
+}));
+
+export const receiptRelations = relations(receipt, ({ one }) => ({
+  enrollment: one(enrollment, {
+    fields: [receipt.enrollmentId],
+    references: [enrollment.id],
+  }),
+  recorder: one(staffUser, {
+    fields: [receipt.recordedBy],
+    references: [staffUser.id],
+  }),
+}));
+
+export const auditEventRelations = relations(auditEvent, ({ one }) => ({
+  user: one(staffUser, {
+    fields: [auditEvent.userId],
+    references: [staffUser.id],
+  }),
+}));

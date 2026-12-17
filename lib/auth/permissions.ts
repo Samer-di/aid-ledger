@@ -1,12 +1,12 @@
 
 export const rolePermissions = {
-  admin: [
+  ADMIN: [
     "dashboard:view",
     "users:manage",
     "roles:manage",
   ],
 
-  volunteer: [
+  VOLUNTEER: [
     "dashboard:view",
   ],
 } as const;
