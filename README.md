@@ -8,10 +8,70 @@ to the pooled connection string and `DIRECT_URL` to the direct connection string
 in `.env.local`. This file is excluded from Git; do not commit database
 credentials.
 
-The Drizzle Kit configuration uses `DIRECT_URL`. No tables or migrations are
-included. Start the app and request `http://localhost:3000/api/db-check` to run
-a Node.js `SELECT 1` connectivity check. The endpoint returns only the connection
-status and does not expose credentials.
+The Drizzle Kit configuration uses `DIRECT_URL`. Versioned migrations live in
+`drizzle/`; apply them with `npm run db:migrate`. Start the app and request
+`http://localhost:3000/api/db-check` to run a Node.js `SELECT 1` connectivity
+check. The endpoint returns only the connection status and does not expose
+credentials.
+
+Other required environment variables (names only — never commit values):
+`BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `APP_ORIGIN`.
+
+## Staff accounts and demo data
+
+Public sign-up is disabled (PRD R1). Staff accounts are provisioned by an
+operator with an interactive command; passwords are typed in the terminal and
+never stored in files:
+
+```bash
+npm run staff -- create          # name, email, ADMIN or VOLUNTEER, password
+npm run staff -- reset-password  # revokes existing sessions
+npm run staff -- deactivate      # blocks sign-in and revokes sessions
+npm run staff -- activate
+npm run seed:demo                # fictional PRD §6 records; refuses production
+```
+
+## API (TDD §5)
+
+All endpoints are under `/api`, accept and return JSON, and require a staff
+session cookie (sign in with `POST /api/auth/sign-in/email`). Mutations must
+come from the app's own origin. Responses are `Cache-Control: no-store` and use
+`{ "success": true, "data": … }` or
+`{ "success": false, "error": { "code", "message", "details?" } }`.
+Lists use cursor pagination: `?limit=` (default 25, max 100) and
+`?cursor=` from the previous response's `nextCursor`.
+
+| ID     | Method and path                          | Role | Purpose                                                   |
+| ------ | ---------------------------------------- | ---- | --------------------------------------------------------- |
+| API-01 | POST /auth/sign-in/email, /auth/sign-out | Any  | Better Auth login/logout                                  |
+| API-02 | GET /beneficiaries?q=                    | A    | Search by reference or name prefix                        |
+| API-02 | POST /beneficiaries                      | A    | Create `{ fullName }`; reference and QR generated         |
+| API-02 | GET, PATCH /beneficiaries/{id}           | A    | Detail with registrations; rename `{ fullName }`          |
+| API-03 | GET /beneficiaries/{id}/qr               | A    | QR card image, `?format=png\|svg&download=0\|1`           |
+| API-04 | GET /campaigns, GET /campaigns/{id}      | A, V | Campaign selection                                        |
+| API-05 | POST /campaigns, PATCH /campaigns/{id}   | A    | Create/rename `{ name, scheduledAt? }`                    |
+| API-06 | POST /campaigns/{id}/enrollments         | A    | Enroll once `{ beneficiaryId }` → PENDING                 |
+| API-07 | PATCH /enrollments/{id}/eligibility      | A    | `{ eligibility: "ELIGIBLE" \| "INELIGIBLE" }`             |
+| API-08 | POST /verifications                      | A, V | Scan `{ campaignId, qrToken }`; read only                 |
+| API-09 | POST /enrollments/{id}/receipt           | A, V | Confirm collection `{ confirmed: true }`                  |
+| API-10 | GET /campaigns/{id}/report               | A    | Totals + `?list=REGISTERED\|ELIGIBLE\|SERVED\|NOT_SERVED` |
+| API-11 | GET /beneficiaries/{id}/receipts         | A    | Receipt history                                           |
+
+A = ADMIN, V = VOLUNTEER. Conflict codes: `ALREADY_REGISTERED`,
+`ALREADY_SERVED` (includes the existing `receiptId`), `NOT_ELIGIBLE`,
+`RECEIPT_EXISTS`. Receipt confirmation locks the enrollment row and the
+database allows one receipt per enrollment, so competing confirmations and
+retries never create a second receipt.
+
+## Tests
+
+```bash
+npm test                                             # validation unit tests
+TEST_DATABASE_URL=postgres://… npm run test:acceptance # PRD §6 end-to-end
+```
+
+The acceptance test migrates and **truncates** the database it is given. Use a
+disposable test database only — never the shared Neon development branch.
 
 ## Getting Started
 

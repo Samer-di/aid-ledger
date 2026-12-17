@@ -16,9 +16,8 @@ test("Beneficiary: valid input", () => {
   assert.equal(
     createBeneficiarySchema.safeParse({
       fullName: "Test Beneficiary",
-      reference: "REF-001",
     }).success,
-    true
+    true,
   );
 });
 
@@ -26,19 +25,18 @@ test("Beneficiary: invalid name", () => {
   assert.equal(
     createBeneficiarySchema.safeParse({
       fullName: "",
-      reference: "REF-001",
     }).success,
-    false
+    false,
   );
 });
 
-test("Beneficiary: reference too long", () => {
+test("Beneficiary: client-supplied reference is rejected", () => {
   assert.equal(
     createBeneficiarySchema.safeParse({
       fullName: "Test",
-      reference: "A".repeat(41),
+      reference: "REF-001",
     }).success,
-    false
+    false,
   );
 });
 
@@ -47,7 +45,7 @@ test("Campaign: valid input", () => {
     createCampaignSchema.safeParse({
       name: "Food Campaign",
     }).success,
-    true
+    true,
   );
 });
 
@@ -57,7 +55,7 @@ test("Campaign: invalid date", () => {
       name: "Food Campaign",
       scheduledAt: "invalid-date",
     }).success,
-    false
+    false,
   );
 });
 
@@ -67,7 +65,7 @@ test("Enrollment: valid IDs", () => {
       beneficiaryId: validId,
       campaignId: validId,
     }).success,
-    true
+    true,
   );
 });
 
@@ -77,7 +75,7 @@ test("Enrollment: invalid ID", () => {
       beneficiaryId: "invalid",
       campaignId: validId,
     }).success,
-    false
+    false,
   );
 });
 
@@ -86,7 +84,7 @@ test("Eligibility: valid status", () => {
     updateEligibilitySchema.safeParse({
       eligibility: "ELIGIBLE",
     }).success,
-    true
+    true,
   );
 });
 
@@ -95,7 +93,7 @@ test("Eligibility: invalid status", () => {
     updateEligibilitySchema.safeParse({
       eligibility: "UNKNOWN",
     }).success,
-    false
+    false,
   );
 });
 
@@ -104,7 +102,7 @@ test("Receipt: valid enrollment ID", () => {
     createReceiptSchema.safeParse({
       enrollmentId: validId,
     }).success,
-    true
+    true,
   );
 });
 
@@ -113,7 +111,7 @@ test("Receipt: invalid enrollment ID", () => {
     createReceiptSchema.safeParse({
       enrollmentId: "123",
     }).success,
-    false
+    false,
   );
 });
 
@@ -124,7 +122,7 @@ test("Staff: valid input", () => {
       email: "staff@example.com",
       role: "VOLUNTEER",
     }).success,
-    true
+    true,
   );
 });
 
@@ -135,7 +133,7 @@ test("Staff: invalid role", () => {
       email: "staff@example.com",
       role: "MANAGER",
     }).success,
-    false
+    false,
   );
 });
 
@@ -145,7 +143,7 @@ test("Login: invalid email", () => {
       email: "invalid-email",
       password: "TestPassword",
     }).success,
-    false
+    false,
   );
 });
 
@@ -155,6 +153,6 @@ test("Login: empty password", () => {
       email: "staff@example.com",
       password: "",
     }).success,
-    false
+    false,
   );
 });
