@@ -52,7 +52,8 @@ export default function AboutPage() {
           width={350}
           height={70}
           unoptimized
-          className="md:w-3/4 md:h-full rounded-4xl shadow-2xl"
+          loading="eager"
+          className="w-auto h-auto rounded-4xl shadow-2xl"
         />
       </div>
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 caret-transparent mt-10">
