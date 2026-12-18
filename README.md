@@ -63,6 +63,38 @@ A = ADMIN, V = VOLUNTEER. Conflict codes: `ALREADY_REGISTERED`,
 database allows one receipt per enrollment, so competing confirmations and
 retries never create a second receipt.
 
+## Staff portal (frontend integration)
+
+The staff portal lives under `/staff` and talks to the API above through
+`lib/api-client.ts` (unwraps the response envelope, sends JSON, maps error
+codes and field errors, and sends expired sessions back to `/login`).
+
+| Page                        | Role | Uses                                                          |
+| --------------------------- | ---- | ------------------------------------------------------------- |
+| `/login`                    | Any  | API-01 sign-in; ADMIN → `/staff`, VOLUNTEER → `/staff/scan`   |
+| `/staff`                    | A    | API-04/05 list and create campaigns                           |
+| `/staff/campaigns/{id}`     | A    | API-04/05 rename, API-06 register, API-07 eligibility, API-10 |
+| `/staff/beneficiaries`      | A    | API-02 search and register beneficiaries                      |
+| `/staff/beneficiaries/{id}` | A    | API-02 rename, API-03 QR card, API-11 receipt history         |
+| `/staff/scan`               | A, V | API-04 campaign choice, API-08 verify, API-09 confirm receipt |
+
+Access control has three layers: `proxy.ts` sends visitors without a session
+cookie to `/login`; every staff page calls `requireStaffPage()`
+(`lib/session.ts`) to check the session, active flag and role on the server;
+and every API route checks again with `requireStaff()`. `/register` redirects
+to the Beneficiaries page — there is no public sign-up.
+
+QR scanning uses [`jsqr`](https://www.npmjs.com/package/jsqr) in the browser
+(live camera, or a photo of the card).
+The live camera needs `https://` or `localhost`; to test on a phone over the
+local network run `npm run dev -- --experimental-https`, or use “Take a photo”,
+which works without HTTPS. The QR token is only ever sent in request bodies.
+
+Shared UI states (loading, error with retry, empty, success, field errors)
+are in `components/staff/ui.tsx`; data loading hooks are in `lib/use-api.ts`.
+The manual test checklist for final system testing is
+`docs/INTEGRATION_TEST_CHECKLIST.md`.
+
 ## Tests
 
 ```bash

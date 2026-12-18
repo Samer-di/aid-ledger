@@ -1,9 +1,29 @@
-
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { homeFor, isStaffRole, safeNextPath } from "@/lib/staff-routes";
+
+/** Turns Better Auth sign-in errors into messages staff can act on. */
+function loginErrorMessage(error: {
+  status?: number;
+  message?: string;
+}): string {
+  if (error.status === 429) {
+    return "Too many login attempts. Please wait 15 minutes and try again.";
+  }
+  if (error.status === 403) {
+    return (
+      error.message ||
+      "This staff account is deactivated. Contact an administrator."
+    );
+  }
+  if (error.status === 401) {
+    return "Incorrect email or password.";
+  }
+  return error.message || "Login failed. Please try again.";
+}
 
 export default function StaffLoginPage() {
   const [email, setEmail] = useState("");
@@ -23,11 +43,23 @@ export default function StaffLoginPage() {
       });
 
       if (result.error) {
-        setError(result.error.message || "Login failed.");
+        setError(loginErrorMessage(result.error));
         return;
       }
 
-      window.location.href = "/aidledger";
+      const role = result.data?.user?.role;
+      if (!isStaffRole(role)) {
+        setError("This account has no staff role. Contact an administrator.");
+        await authClient.signOut();
+        return;
+      }
+
+      // Go back to the staff page the user was heading to, or to their home:
+      // ADMIN → /staff (dashboard), VOLUNTEER → /staff/scan (QR scanner).
+      const next = safeNextPath(
+        new URLSearchParams(window.location.search).get("next"),
+      );
+      window.location.href = next ?? homeFor(role);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -53,11 +85,7 @@ export default function StaffLoginPage() {
           Sign in to access the AidLedger staff portal.
         </p>
 
-        <form
-          name="staffLogin"
-          className="mt-7.5"
-          onSubmit={handleLogin}
-        >
+        <form name="staffLogin" className="mt-7.5" onSubmit={handleLogin}>
           <label htmlFor="email" className="block font-semibold text-[#0F1126]">
             Email Address
           </label>
