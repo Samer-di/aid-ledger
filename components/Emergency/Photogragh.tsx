@@ -18,8 +18,8 @@ const Photograph = () => {
             width={300}
             height={450}
             alt="emergency Moment"
-            className="rounded-4xl shadow-2xl lg:w-[90%] lg:h-auto"
             loading="lazy"
+            className="w-[90%] h-auto rounded-4xl shadow-2xl md:w-full lg:w-[90%]"
           />
         </div>
         <div className="w-full md:w-[23%] lg:w-[47%] h-auto flex items-center justify-center">
@@ -28,7 +28,7 @@ const Photograph = () => {
             width={300}
             height={450}
             alt="emergency Moment"
-            className="rounded-4xl shadow-2xl lg:w-[90%] lg:h-auto"
+            className="w-[90%] h-auto rounded-4xl shadow-2xl md:w-full lg:w-[90%]"
             loading="lazy"
           />
         </div>
@@ -38,7 +38,7 @@ const Photograph = () => {
             width={300}
             height={450}
             alt="emergency Moment"
-            className="rounded-4xl shadow-2xl lg:w-[90%] lg:h-auto"
+            className="w-[90%] h-auto rounded-4xl shadow-2xl md:w-full lg:w-[90%]"
             loading="lazy"
           />
         </div>
@@ -48,7 +48,7 @@ const Photograph = () => {
             width={300}
             height={450}
             alt="emergency Moment"
-            className="rounded-4xl shadow-2xl lg:w-[90%] lg:h-auto"
+            className="w-[90%] h-auto rounded-4xl shadow-2xl md:w-full lg:w-[90%]"
             loading="lazy"
           />
         </div>
