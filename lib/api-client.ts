@@ -29,11 +29,11 @@ export class ApiClientError extends Error {
 
 /** Friendlier wording for codes a user may see; others use the API message. */
 const FRIENDLY_MESSAGES: Record<string, string> = {
-  FORBIDDEN: "You don't have permission to do this.",
+  FORBIDDEN: "Access denied. You don't have permission to do this.",
   RATE_LIMITED: "Too many requests. Please wait a moment and try again.",
   SERVICE_UNAVAILABLE:
     "The service is temporarily unavailable. Please try again shortly.",
-  NETWORK_ERROR: "Could not reach the server. Check your connection.",
+  NETWORK_ERROR: "We could not reach the server. Check your connection.",
 };
 
 type ApiOptions = {

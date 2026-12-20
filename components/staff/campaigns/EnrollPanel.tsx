@@ -33,6 +33,7 @@ export default function EnrollPanel({
   const [message, setMessage] = useState<{
     tone: "success" | "warning";
     text: string;
+    person?: BeneficiarySummary;
   } | null>(null);
   const [enrollingId, setEnrollingId] = useState<string | null>(null);
 
@@ -75,7 +76,8 @@ export default function EnrollPanel({
     } else if (result.error.code === "ALREADY_REGISTERED") {
       setMessage({
         tone: "warning",
-        text: `${person.fullName} is already registered in this campaign.`,
+        text: "Each person can be registered once per campaign.",
+        person,
       });
     }
   }
@@ -97,7 +99,24 @@ export default function EnrollPanel({
         />
       </div>
 
-      {message && <Alert tone={message.tone}>{message.text}</Alert>}
+      {message && (
+        message.person ? (
+          <div role="status" className="rounded-xl border border-[#D5DEE7] bg-white p-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="font-bold">{message.person.fullName}</p>
+                <p className="text-sm text-[#5B6478]">{message.person.reference}</p>
+              </div>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                Already registered
+              </span>
+            </div>
+            <p className="mt-3 text-sm text-[#5B6478]">{message.text}</p>
+          </div>
+        ) : (
+          <Alert tone={message.tone}>{message.text}</Alert>
+        )
+      )}
       {enroll.error && enroll.error.code !== "ALREADY_REGISTERED" && (
         <Alert tone="error">{enroll.error.message}</Alert>
       )}
