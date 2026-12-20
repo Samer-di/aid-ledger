@@ -5,12 +5,17 @@ import { usePathname } from "next/navigation";
 import LogoutButton from "@/components/LogoutButton";
 import type { StaffRole } from "@/lib/staff-routes";
 
-type NavLink = { href: string; label: string; roles: readonly StaffRole[] };
+type NavLink = {
+  href: string;
+  label: string;
+  roles: readonly StaffRole[];
+};
 
 const LINKS: NavLink[] = [
   { href: "/staff", label: "Dashboard", roles: ["ADMIN"] },
   { href: "/staff/beneficiaries", label: "Beneficiaries", roles: ["ADMIN"] },
   { href: "/staff/scan", label: "Scan QR", roles: ["ADMIN", "VOLUNTEER"] },
+  { href: "/staff/reports", label: "Reports & History", roles: ["ADMIN"] },
 ];
 
 /** Staff portal menu: shows only the links the signed-in role can use. */
