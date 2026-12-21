@@ -75,7 +75,16 @@ export default function BeneficiaryNameForm(
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       {save.error && !fieldError && (
-        <Alert tone="error">{save.error.message}</Alert>
+        <Alert tone="error">
+          {save.error.status >= 500 && save.error.status < 600 ? (
+            <>
+              <p className="font-bold">Something went wrong</p>
+              <p>Your changes were not saved. Please try again.</p>
+            </>
+          ) : (
+            save.error.message
+          )}
+        </Alert>
       )}
 
       <div>

@@ -175,7 +175,9 @@ export default function BeneficiaryDetail({ id }: { id: string }) {
               ) : receipts.error ? (
                 <ErrorState error={receipts.error} onRetry={receipts.reload} />
               ) : receipts.items.length === 0 ? (
-                <EmptyState title="No aid recorded yet" />
+                <EmptyState title="No aid recorded yet">
+                  Receipts appear here after a volunteer confirms aid collected.
+                </EmptyState>
               ) : (
                 <>
                   <ul className="divide-y divide-[#E5EBF1]">

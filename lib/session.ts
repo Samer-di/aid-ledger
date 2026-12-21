@@ -2,7 +2,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { homeFor, isStaffRole, type StaffRole } from "@/lib/staff-routes";
+import { isStaffRole, type StaffRole } from "@/lib/staff-routes";
 
 /*
  * Server-side session checks for staff PAGES (the API routes have their own
@@ -43,6 +43,6 @@ export async function requireStaffPage(
 ): Promise<StaffUser> {
   const user = await getStaffUser();
   if (!user) redirect("/login");
-  if (!allowed.includes(user.role)) redirect(homeFor(user.role));
+  if (!allowed.includes(user.role)) redirect("/staff/access-denied");
   return user;
 }

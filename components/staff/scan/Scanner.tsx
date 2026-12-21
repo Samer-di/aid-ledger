@@ -44,17 +44,22 @@ function verificationError(error: unknown): { title: string; message: string } {
   const message =
     error instanceof ApiClientError ? error.message : "Please try again.";
   switch (code) {
+    case "NETWORK_ERROR":
+      return { title: "Connection problem", message };
     case "UNKNOWN_QR":
-      return { title: "QR code not recognized", message };
+      return {
+        title: "Invalid QR code",
+        message: "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
+      };
     case "VALIDATION_ERROR":
       return {
-        title: "Not an AidLedger QR code",
-        message: "This code doesn't belong to an AidLedger card.",
+        title: "Invalid QR code",
+        message: "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
       };
     case "RATE_LIMITED":
       return { title: "Too many scans", message };
     default:
-      return { title: "Could not check this card", message };
+      return { title: "Something went wrong", message };
   }
 }
 
@@ -92,9 +97,12 @@ export default function Scanner() {
   const [scanCount, setScanCount] = useState(0);
   const [checking, setChecking] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
+  const lastToken = useRef<string | null>(null);
   const busy = useRef(false); // blocks double scans of the same card
 
   function chooseCampaign(id: string | null) {
+    busy.current = false;
+    lastToken.current = null;
     setChosenId(id ?? "");
     storeCampaign(id);
     setOutcome(null);
@@ -104,13 +112,14 @@ export default function Scanner() {
     if (!selected || busy.current) return;
     busy.current = true;
     const token = text.trim();
+    lastToken.current = token;
 
     if (!isAidLedgerToken(token)) {
       setOutcome({
         kind: "error",
-        title: "Not an AidLedger QR code",
+        title: "Invalid QR code",
         message:
-          "This code doesn't belong to an AidLedger card. Scan the beneficiary's AidLedger card.",
+          "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
       });
       setScanCount((n) => n + 1);
       return;
@@ -232,6 +241,7 @@ export default function Scanner() {
         actions={
           <button
             type="button"
+            disabled={checking || photoBusy}
             onClick={() => chooseCampaign(null)}
             className={buttonSecondary}
           >
@@ -272,7 +282,24 @@ export default function Scanner() {
               <LoadingState label="Checking card…" />
             </Card>
           ) : outcome ? (
-            <ScanResult key={scanCount} outcome={outcome} onNext={scanNext} />
+            <ScanResult
+              key={scanCount}
+              outcome={outcome}
+              campaignName={selected.name}
+              onNext={scanNext}
+              onRetry={
+                outcome.kind === "error" &&
+                outcome.title === "Connection problem"
+                  ? () => {
+                      const token = lastToken.current;
+                      if (!token) return;
+                      setOutcome(null);
+                      busy.current = false;
+                      void verify(token);
+                    }
+                  : undefined
+              }
+            />
           ) : (
             <Card>
               <p className="text-lg font-bold">Ready to scan</p>

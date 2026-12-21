@@ -68,8 +68,11 @@ export default function BeneficiariesPage() {
       <div className="flex flex-col gap-6">
         {created && (
           <Alert tone="success">
-            <strong>{created.beneficiary.fullName}</strong> was registered with
-            reference <strong>{created.beneficiary.reference}</strong>.{" "}
+            <p className="font-bold">Saved</p>
+            <p>
+              {created.beneficiary.fullName} was registered. Reference{" "}
+              <strong>{created.beneficiary.reference}</strong> and QR card created.
+            </p>
             <Link
               href={`/staff/beneficiaries/${created.beneficiary.id}`}
               className="font-bold underline"

@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { beneficiary, campaign, enrollment, receipt } from "@/lib/db/schema";
+import { beneficiary, campaign, enrollment, receipt, staffUser } from "@/lib/db/schema";
 import { ApiError } from "@/lib/api/http";
 
 /*
@@ -17,6 +17,7 @@ export type VerificationResult = {
   served: boolean;
   receiptId: string | null;
   recordedAt: Date | null;
+  recordedByName: string | null;
 };
 
 export async function verifyQrToken(
@@ -44,6 +45,7 @@ export async function verifyQrToken(
       eligibility: enrollment.eligibility,
       receiptId: receipt.id,
       recordedAt: receipt.recordedAt,
+      recordedByName: staffUser.name,
     })
     .from(beneficiary)
     .leftJoin(
@@ -54,6 +56,7 @@ export async function verifyQrToken(
       ),
     )
     .leftJoin(receipt, eq(receipt.enrollmentId, enrollment.id))
+    .leftJoin(staffUser, eq(staffUser.id, receipt.recordedBy))
     .where(eq(beneficiary.qrToken, qrToken))
     .limit(1);
 
@@ -76,5 +79,6 @@ export async function verifyQrToken(
     served: row.receiptId !== null,
     receiptId: row.receiptId,
     recordedAt: row.recordedAt,
+    recordedByName: row.recordedByName,
   };
 }

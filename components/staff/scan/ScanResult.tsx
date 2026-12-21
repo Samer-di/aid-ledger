@@ -4,7 +4,7 @@ import { useState } from "react";
 import { api } from "@/lib/api-client";
 import type { Receipt, VerificationResult } from "@/lib/api-types";
 import { useSubmit } from "@/lib/use-api";
-import { Spinner, buttonPrimary, formatDateTime } from "@/components/staff/ui";
+import { Spinner, buttonPrimary, formatDateTime, EligibilityBadge, ServedBadge } from "@/components/staff/ui";
 
 export type ScanOutcome =
   | { kind: "verified"; result: VerificationResult }
@@ -22,10 +22,14 @@ const TONES = {
  */
 export default function ScanResult({
   outcome,
+  campaignName,
   onNext,
+  onRetry,
 }: {
   outcome: ScanOutcome;
+  campaignName: string;
   onNext: () => void;
+  onRetry?: () => void;
 }) {
   const [receipt, setReceipt] = useState<{ recordedAt: string } | null>(null);
   const [servedElsewhere, setServedElsewhere] = useState<string | null>(null);
@@ -66,10 +70,10 @@ export default function ScanResult({
       title = "Aid recorded ✓";
       message = `Recorded at ${formatDateTime(receipt.recordedAt)}.`;
     } else if (servedElsewhere !== null || r.served) {
-      tone = "red";
+      tone = "green";
       title = "Already served";
       const at = servedElsewhere || r.recordedAt;
-      message = `Aid was already recorded for this campaign${at ? ` at ${formatDateTime(at)}` : ""}. Do not hand over aid again.`;
+      message = `Aid was already recorded for ${r.beneficiary.fullName}${at ? ` on ${formatDateTime(at)}` : ""}${r.recordedByName ? ` by ${r.recordedByName}` : ""}.`;
     } else if (r.eligibility === "ELIGIBLE") {
       tone = "green";
       title = "Eligible — hand over aid";
@@ -80,7 +84,7 @@ export default function ScanResult({
       tone = "red";
       title = "Not eligible";
       message =
-        "This person is not eligible in this campaign. Do not hand over aid.";
+        ` ${r.beneficiary.fullName} is registered but not eligible. Aid cannot be recorded until an admin marks them eligible.`.trim();
     } else if (r.eligibility === "PENDING") {
       tone = "amber";
       title = "Eligibility not decided yet";
@@ -90,7 +94,7 @@ export default function ScanResult({
       tone = "amber";
       title = "Not registered in this campaign";
       message =
-        "This person has a valid card but is not registered in the selected campaign.";
+        `${r.beneficiary.fullName} is not registered in ${campaignName}. Aid cannot be recorded.`;
     }
   }
 
@@ -110,6 +114,22 @@ export default function ScanResult({
         </div>
       )}
 
+      {outcome.kind === "verified" &&
+        outcome.result.eligibility !== "NOT_REGISTERED" && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {Boolean(receipt) ||
+            servedElsewhere !== null ||
+            outcome.result.served ? (
+              <ServedBadge served={true} />
+            ) : (
+              <>
+                <EligibilityBadge value={outcome.result.eligibility} />
+                <ServedBadge served={false} />
+              </>
+            )}
+          </div>
+        )}
+
       {confirm.error && confirm.error.code !== "ALREADY_SERVED" && (
         <p className="mt-3 rounded-lg bg-white/70 p-3 text-sm font-semibold text-red-800">
           {confirm.error.message}
@@ -117,6 +137,11 @@ export default function ScanResult({
       )}
 
       <div className="mt-5 flex flex-wrap gap-2">
+        {onRetry && (
+          <button type="button" onClick={onRetry} className={buttonPrimary}>
+            Try again
+          </button>
+        )}
         {canConfirm &&
           !receipt &&
           servedElsewhere === null &&
@@ -137,7 +162,7 @@ export default function ScanResult({
           disabled={confirm.pending}
           className={buttonPrimary}
         >
-          Scan next person
+          {title === "Invalid QR code" ? "Scan again" : "Scan next person"}
         </button>
       </div>
     </div>

@@ -96,6 +96,7 @@ export type VerificationResult = {
   served: boolean;
   receiptId: string | null;
   recordedAt: string | null;
+  recordedByName?: string | null;
 };
 
 /** POST /enrollments/{id}/receipt */

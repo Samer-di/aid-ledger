@@ -20,7 +20,7 @@ function loginErrorMessage(error: {
     );
   }
   if (error.status === 401) {
-    return "Incorrect email or password.";
+    return "Incorrect email or password. Please try again.";
   }
   return error.message || "Login failed. Please try again.";
 }
@@ -122,9 +122,10 @@ export default function StaffLoginPage() {
           />
 
           {error && (
-            <p role="alert" className="mb-4 text-sm text-red-600">
-              {error}
-            </p>
+            <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+              <p className="font-bold">Login failed</p>
+              <p>{error}</p>
+            </div>
           )}
 
           <button
