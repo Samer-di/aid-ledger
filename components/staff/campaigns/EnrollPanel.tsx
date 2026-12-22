@@ -99,13 +99,18 @@ export default function EnrollPanel({
         />
       </div>
 
-      {message && (
-        message.person ? (
-          <div role="status" className="rounded-xl border border-[#D5DEE7] bg-white p-4">
+      {message &&
+        (message.person ? (
+          <div
+            role="status"
+            className="rounded-xl border border-[#D5DEE7] bg-white p-4"
+          >
             <div className="flex items-center justify-between gap-2">
               <div>
                 <p className="font-bold">{message.person.fullName}</p>
-                <p className="text-sm text-[#5B6478]">{message.person.reference}</p>
+                <p className="text-sm text-[#5B6478]">
+                  {message.person.reference}
+                </p>
               </div>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
                 Already registered
@@ -115,8 +120,7 @@ export default function EnrollPanel({
           </div>
         ) : (
           <Alert tone={message.tone}>{message.text}</Alert>
-        )
-      )}
+        ))}
       {enroll.error && enroll.error.code !== "ALREADY_REGISTERED" && (
         <Alert tone="error">{enroll.error.message}</Alert>
       )}

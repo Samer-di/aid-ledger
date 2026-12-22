@@ -45,13 +45,9 @@
         "audit_event_user_id_staff_user_id_fk": {
           "name": "audit_event_user_id_staff_user_id_fk",
           "tableFrom": "audit_event",
-          "columnsFrom": [
-            "user_id"
-          ],
+          "columnsFrom": ["user_id"],
           "tableTo": "staff_user",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -114,13 +110,9 @@
         "auth_account_user_id_staff_user_id_fk": {
           "name": "auth_account_user_id_staff_user_id_fk",
           "tableFrom": "auth_account",
-          "columnsFrom": [
-            "user_id"
-          ],
+          "columnsFrom": ["user_id"],
           "tableTo": "staff_user",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -129,10 +121,7 @@
       "uniqueConstraints": {
         "auth_account_provider_account_unique": {
           "name": "auth_account_provider_account_unique",
-          "columns": [
-            "provider_id",
-            "account_id"
-          ],
+          "columns": ["provider_id", "account_id"],
           "nullsNotDistinct": false
         }
       },
@@ -203,13 +192,9 @@
         "auth_session_user_id_staff_user_id_fk": {
           "name": "auth_session_user_id_staff_user_id_fk",
           "tableFrom": "auth_session",
-          "columnsFrom": [
-            "user_id"
-          ],
+          "columnsFrom": ["user_id"],
           "tableTo": "staff_user",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -218,9 +203,7 @@
       "uniqueConstraints": {
         "auth_session_token_unique": {
           "name": "auth_session_token_unique",
-          "columns": [
-            "token"
-          ],
+          "columns": ["token"],
           "nullsNotDistinct": false
         }
       },
@@ -325,16 +308,12 @@
       "uniqueConstraints": {
         "beneficiary_reference_unique": {
           "name": "beneficiary_reference_unique",
-          "columns": [
-            "reference"
-          ],
+          "columns": ["reference"],
           "nullsNotDistinct": false
         },
         "beneficiary_qr_token_unique": {
           "name": "beneficiary_qr_token_unique",
-          "columns": [
-            "qr_token"
-          ],
+          "columns": ["qr_token"],
           "nullsNotDistinct": false
         }
       },
@@ -447,39 +426,27 @@
         "enrollment_beneficiary_id_beneficiary_id_fk": {
           "name": "enrollment_beneficiary_id_beneficiary_id_fk",
           "tableFrom": "enrollment",
-          "columnsFrom": [
-            "beneficiary_id"
-          ],
+          "columnsFrom": ["beneficiary_id"],
           "tableTo": "beneficiary",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
         "enrollment_campaign_id_campaign_id_fk": {
           "name": "enrollment_campaign_id_campaign_id_fk",
           "tableFrom": "enrollment",
-          "columnsFrom": [
-            "campaign_id"
-          ],
+          "columnsFrom": ["campaign_id"],
           "tableTo": "campaign",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
         "enrollment_decided_by_staff_user_id_fk": {
           "name": "enrollment_decided_by_staff_user_id_fk",
           "tableFrom": "enrollment",
-          "columnsFrom": [
-            "decided_by"
-          ],
+          "columnsFrom": ["decided_by"],
           "tableTo": "staff_user",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -488,10 +455,7 @@
       "uniqueConstraints": {
         "enrollment_beneficiary_campaign_unique": {
           "name": "enrollment_beneficiary_campaign_unique",
-          "columns": [
-            "beneficiary_id",
-            "campaign_id"
-          ],
+          "columns": ["beneficiary_id", "campaign_id"],
           "nullsNotDistinct": false
         }
       },
@@ -534,26 +498,18 @@
         "receipt_enrollment_id_enrollment_id_fk": {
           "name": "receipt_enrollment_id_enrollment_id_fk",
           "tableFrom": "receipt",
-          "columnsFrom": [
-            "enrollment_id"
-          ],
+          "columnsFrom": ["enrollment_id"],
           "tableTo": "enrollment",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
         "receipt_recorded_by_staff_user_id_fk": {
           "name": "receipt_recorded_by_staff_user_id_fk",
           "tableFrom": "receipt",
-          "columnsFrom": [
-            "recorded_by"
-          ],
+          "columnsFrom": ["recorded_by"],
           "tableTo": "staff_user",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -562,9 +518,7 @@
       "uniqueConstraints": {
         "receipt_enrollment_id_unique": {
           "name": "receipt_enrollment_id_unique",
-          "columns": [
-            "enrollment_id"
-          ],
+          "columns": ["enrollment_id"],
           "nullsNotDistinct": false
         }
       },
@@ -628,9 +582,7 @@
       "uniqueConstraints": {
         "staff_user_email_unique": {
           "name": "staff_user_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "nullsNotDistinct": false
         }
       },
@@ -643,19 +595,12 @@
     "public.eligibility": {
       "name": "eligibility",
       "schema": "public",
-      "values": [
-        "PENDING",
-        "ELIGIBLE",
-        "INELIGIBLE"
-      ]
+      "values": ["PENDING", "ELIGIBLE", "INELIGIBLE"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "ADMIN",
-        "VOLUNTEER"
-      ]
+      "values": ["ADMIN", "VOLUNTEER"]
     }
   },
   "schemas": {},

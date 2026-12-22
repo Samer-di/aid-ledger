@@ -1,14 +1,8 @@
-
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
-import {
-  hasPermission,
-  type Permission,
-} from "@/lib/auth/permissions";
+import { hasPermission, type Permission } from "@/lib/auth/permissions";
 
-export async function requirePermission(
-  permission: Permission
-) {
+export async function requirePermission(permission: Permission) {
   // Get the current user's session
   const session = await auth.api.getSession({
     headers: await headers(),

@@ -9,20 +9,20 @@ Overall Status: Partially Completed – Blocked by Database Configuration
 
 1. Completed Work
 
-* Created and organized a Postman collection containing 37 requests across 9 folders.
-* Prepared HTTP methods, request headers, parameters, JSON bodies, and automated test scripts.
-* Successfully installed project dependencies and started the development server.
+- Created and organized a Postman collection containing 37 requests across 9 folders.
+- Prepared HTTP methods, request headers, parameters, JSON bodies, and automated test scripts.
+- Successfully installed project dependencies and started the development server.
 
 2. Test Results
 
-Test	Result
-Development server startup	Passed
-TypeScript verification	Passed
-Backend and API ESLint check	Passed
-Input validation unit tests	15/15 Passed
-GET /api/db-check	Blocked – HTTP 500
-GET /api/campaigns	Blocked – HTTP 500
-GET /api/admin-check	Blocked – HTTP 500
+Test Result
+Development server startup Passed
+TypeScript verification Passed
+Backend and API ESLint check Passed
+Input validation unit tests 15/15 Passed
+GET /api/db-check Blocked – HTTP 500
+GET /api/campaigns Blocked – HTTP 500
+GET /api/admin-check Blocked – HTTP 500
 
 3. Known Blocker
 
@@ -34,14 +34,14 @@ The local environment does not contain the required database configuration. Cons
 
 4. Pending Tests
 
-* Authentication and session management.
-* Role-based access permissions.
-* Request and response validation through Postman.
-* Business logic verification.
-* Duplicate enrollment and receipt prevention.
-* API error handling.
-* Frontend integration readiness.
-* Retesting after resolving the environment configuration.
+- Authentication and session management.
+- Role-based access permissions.
+- Request and response validation through Postman.
+- Business logic verification.
+- Duplicate enrollment and receipt prevention.
+- API error handling.
+- Frontend integration readiness.
+- Retesting after resolving the environment configuration.
 
 5. Additional Observations
 

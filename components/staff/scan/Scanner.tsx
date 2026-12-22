@@ -49,12 +49,14 @@ function verificationError(error: unknown): { title: string; message: string } {
     case "UNKNOWN_QR":
       return {
         title: "Invalid QR code",
-        message: "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
+        message:
+          "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
       };
     case "VALIDATION_ERROR":
       return {
         title: "Invalid QR code",
-        message: "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
+        message:
+          "This card is not recognised by AidLedger. Ask the beneficiary for their own card.",
       };
     case "RATE_LIMITED":
       return { title: "Too many scans", message };

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -45,9 +44,7 @@ export default function LogoutButton() {
         {loading ? "Logging out..." : "Logout"}
       </button>
 
-      {error && (
-        <p className="mt-2 text-sm text-red-600">{error}</p>
-      )}
+      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
   );
 }

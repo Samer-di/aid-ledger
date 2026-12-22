@@ -4,7 +4,13 @@ import { useState } from "react";
 import { api } from "@/lib/api-client";
 import type { Receipt, VerificationResult } from "@/lib/api-types";
 import { useSubmit } from "@/lib/use-api";
-import { Spinner, buttonPrimary, formatDateTime, EligibilityBadge, ServedBadge } from "@/components/staff/ui";
+import {
+  Spinner,
+  buttonPrimary,
+  formatDateTime,
+  EligibilityBadge,
+  ServedBadge,
+} from "@/components/staff/ui";
 
 export type ScanOutcome =
   | { kind: "verified"; result: VerificationResult }
@@ -93,8 +99,7 @@ export default function ScanResult({
     } else {
       tone = "amber";
       title = "Not registered in this campaign";
-      message =
-        `${r.beneficiary.fullName} is not registered in ${campaignName}. Aid cannot be recorded.`;
+      message = `${r.beneficiary.fullName} is not registered in ${campaignName}. Aid cannot be recorded.`;
     }
   }
 
