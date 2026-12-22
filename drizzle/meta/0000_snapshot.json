@@ -46,12 +46,8 @@
           "name": "audit_event_user_id_staff_user_id_fk",
           "tableFrom": "audit_event",
           "tableTo": "staff_user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -115,12 +111,8 @@
           "name": "auth_account_user_id_staff_user_id_fk",
           "tableFrom": "auth_account",
           "tableTo": "staff_user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -130,10 +122,7 @@
         "auth_account_provider_account_unique": {
           "name": "auth_account_provider_account_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "provider_id",
-            "account_id"
-          ]
+          "columns": ["provider_id", "account_id"]
         }
       },
       "policies": {},
@@ -199,12 +188,8 @@
           "name": "auth_session_user_id_staff_user_id_fk",
           "tableFrom": "auth_session",
           "tableTo": "staff_user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -214,9 +199,7 @@
         "auth_session_token_unique": {
           "name": "auth_session_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "policies": {},
@@ -321,16 +304,12 @@
         "beneficiary_reference_unique": {
           "name": "beneficiary_reference_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "reference"
-          ]
+          "columns": ["reference"]
         },
         "beneficiary_qr_token_unique": {
           "name": "beneficiary_qr_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "qr_token"
-          ]
+          "columns": ["qr_token"]
         }
       },
       "policies": {},
@@ -443,12 +422,8 @@
           "name": "enrollment_beneficiary_id_beneficiary_id_fk",
           "tableFrom": "enrollment",
           "tableTo": "beneficiary",
-          "columnsFrom": [
-            "beneficiary_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["beneficiary_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -456,12 +431,8 @@
           "name": "enrollment_campaign_id_campaign_id_fk",
           "tableFrom": "enrollment",
           "tableTo": "campaign",
-          "columnsFrom": [
-            "campaign_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["campaign_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -469,12 +440,8 @@
           "name": "enrollment_decided_by_staff_user_id_fk",
           "tableFrom": "enrollment",
           "tableTo": "staff_user",
-          "columnsFrom": [
-            "decided_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["decided_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -484,10 +451,7 @@
         "enrollment_beneficiary_campaign_unique": {
           "name": "enrollment_beneficiary_campaign_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "beneficiary_id",
-            "campaign_id"
-          ]
+          "columns": ["beneficiary_id", "campaign_id"]
         }
       },
       "policies": {},
@@ -530,12 +494,8 @@
           "name": "receipt_enrollment_id_enrollment_id_fk",
           "tableFrom": "receipt",
           "tableTo": "enrollment",
-          "columnsFrom": [
-            "enrollment_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["enrollment_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -543,12 +503,8 @@
           "name": "receipt_recorded_by_staff_user_id_fk",
           "tableFrom": "receipt",
           "tableTo": "staff_user",
-          "columnsFrom": [
-            "recorded_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["recorded_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -558,9 +514,7 @@
         "receipt_enrollment_id_unique": {
           "name": "receipt_enrollment_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "enrollment_id"
-          ]
+          "columns": ["enrollment_id"]
         }
       },
       "policies": {},
@@ -624,9 +578,7 @@
         "staff_user_email_unique": {
           "name": "staff_user_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -638,19 +590,12 @@
     "public.eligibility": {
       "name": "eligibility",
       "schema": "public",
-      "values": [
-        "PENDING",
-        "ELIGIBLE",
-        "INELIGIBLE"
-      ]
+      "values": ["PENDING", "ELIGIBLE", "INELIGIBLE"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "ADMIN",
-        "VOLUNTEER"
-      ]
+      "values": ["ADMIN", "VOLUNTEER"]
     }
   },
   "schemas": {},

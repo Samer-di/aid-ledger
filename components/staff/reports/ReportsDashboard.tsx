@@ -1,13 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import { api, errorMessage, type Page } from "@/lib/api-client";
-import type {
-  Campaign,
-  CampaignReport,
-  ReportList,
-} from "@/lib/api-types";
+import type { Campaign, CampaignReport, ReportList } from "@/lib/api-types";
 import { Card, PageHeader } from "@/components/staff/ui";
 
 const FILTERS: { value: ReportList; label: string }[] = [
@@ -172,9 +167,7 @@ export default function ReportsDashboard() {
                   : "border-[#D5DEE7]"
               }`}
             >
-              <p className="text-sm text-slate-500">
-                {item.label}
-              </p>
+              <p className="text-sm text-slate-500">{item.label}</p>
 
               <p className="mt-2 text-3xl font-bold text-[#0F1126]">
                 {totals[index] ?? "—"}
@@ -216,9 +209,7 @@ export default function ReportsDashboard() {
           {loading && <p role="status">Loading report...</p>}
 
           {!loading && report?.list.items.length === 0 && (
-            <p className="text-sm text-slate-500">
-              No beneficiaries found.
-            </p>
+            <p className="text-sm text-slate-500">No beneficiaries found.</p>
           )}
 
           <div className="divide-y divide-[#D5DEE7]">
@@ -228,9 +219,7 @@ export default function ReportsDashboard() {
                 className="flex flex-wrap items-center justify-between gap-3 py-4"
               >
                 <div>
-                  <p className="font-semibold">
-                    {row.beneficiary.fullName}
-                  </p>
+                  <p className="font-semibold">{row.beneficiary.fullName}</p>
 
                   <p className="text-xs text-slate-500">
                     {row.beneficiary.reference}
@@ -238,8 +227,7 @@ export default function ReportsDashboard() {
 
                   {row.receipt && (
                     <p className="mt-1 text-xs text-slate-500">
-                      Served{" "}
-                      {new Date(row.receipt.recordedAt).toLocaleString()}
+                      Served {new Date(row.receipt.recordedAt).toLocaleString()}
                       {" by "}
                       {row.receipt.recordedBy.name ?? "Unknown"}
                     </p>

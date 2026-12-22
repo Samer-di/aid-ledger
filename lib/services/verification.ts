@@ -1,6 +1,12 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { beneficiary, campaign, enrollment, receipt, staffUser } from "@/lib/db/schema";
+import {
+  beneficiary,
+  campaign,
+  enrollment,
+  receipt,
+  staffUser,
+} from "@/lib/db/schema";
 import { ApiError } from "@/lib/api/http";
 
 /*

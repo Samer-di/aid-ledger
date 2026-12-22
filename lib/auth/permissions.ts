@@ -1,26 +1,13 @@
-
 export const rolePermissions = {
-  ADMIN: [
-    "dashboard:view",
-    "users:manage",
-    "roles:manage",
-  ],
+  ADMIN: ["dashboard:view", "users:manage", "roles:manage"],
 
-  VOLUNTEER: [
-    "dashboard:view",
-  ],
+  VOLUNTEER: ["dashboard:view"],
 } as const;
 
 export type Role = keyof typeof rolePermissions;
 
-export type Permission =
-  (typeof rolePermissions)[Role][number];
+export type Permission = (typeof rolePermissions)[Role][number];
 
-export function hasPermission(
-  role: Role,
-  permission: Permission
-): boolean {
-  return rolePermissions[role].includes(
-    permission as never
-  );
+export function hasPermission(role: Role, permission: Permission): boolean {
+  return rolePermissions[role].includes(permission as never);
 }

@@ -1,9 +1,8 @@
 import { z } from "zod";
 
-export const roleSchema = z.enum(
-  ["ADMIN", "VOLUNTEER"],
-  { error: "Invalid staff role" }
-);
+export const roleSchema = z.enum(["ADMIN", "VOLUNTEER"], {
+  error: "Invalid staff role",
+});
 
 export const createStaffSchema = z.strictObject({
   name: z
@@ -24,19 +23,13 @@ export const loginSchema = z.strictObject({
     error: "Invalid email address",
   }),
 
-  password: z
-    .string()
-    .min(1, "Password is required"),
+  password: z.string().min(1, "Password is required"),
 });
 
 export const staffIdSchema = z.uuid({
   error: "Invalid staff ID",
 });
 
-export type CreateStaffInput = z.infer<
-  typeof createStaffSchema
->;
+export type CreateStaffInput = z.infer<typeof createStaffSchema>;
 
-export type LoginInput = z.infer<
-  typeof loginSchema
->;
+export type LoginInput = z.infer<typeof loginSchema>;

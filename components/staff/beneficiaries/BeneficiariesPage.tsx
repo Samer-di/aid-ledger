@@ -71,7 +71,8 @@ export default function BeneficiariesPage() {
             <p className="font-bold">Saved</p>
             <p>
               {created.beneficiary.fullName} was registered. Reference{" "}
-              <strong>{created.beneficiary.reference}</strong> and QR card created.
+              <strong>{created.beneficiary.reference}</strong> and QR card
+              created.
             </p>
             <Link
               href={`/staff/beneficiaries/${created.beneficiary.id}`}

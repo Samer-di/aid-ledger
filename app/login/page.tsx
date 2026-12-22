@@ -68,7 +68,7 @@ export default function StaffLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center caret-transparent bg-[#F3F7FA] px-5 py-10">
+    <main className="flex flex-1 items-center justify-center caret-transparent bg-[#F3F7FA] px-5 py-10">
       <section className="w-full max-w-110 caret-transparent rounded-[18px] border border-[#D5DEE7] bg-white px-5 py-7 text-[#0F1126] shadow-[0_12px_35px_rgba(15,17,38,0.08)] min-[601px]:p-9">
         <Link
           href="/aidledger"
@@ -122,7 +122,10 @@ export default function StaffLoginPage() {
           />
 
           {error && (
-            <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <div
+              role="alert"
+              className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+            >
               <p className="font-bold">Login failed</p>
               <p>{error}</p>
             </div>
