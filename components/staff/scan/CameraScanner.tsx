@@ -118,14 +118,14 @@ export default function CameraScanner({
 
   if (status === "error") {
     return (
-      <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl bg-[#0F1126] p-6 text-center text-sm text-white">
+      <div className="flex aspect-4/3 w-full items-center justify-center rounded-xl bg-[#0F1126] p-6 text-center text-sm text-white">
         {errorText}
       </div>
     );
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0F1126]">
+    <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-[#0F1126]">
       <video
         ref={videoRef}
         muted
